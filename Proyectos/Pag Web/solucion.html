@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/solucion.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <title>Soluciones - ACdesign</title>
+</head>
+
+<body class="antialiased">
+
+  <!-- ─── NAVBAR DISRUPTIVA CON GRADIENTE BRAND CLONADA DE SOLUCIONES ─── -->
+  <header class="fixed top-4 inset-x-0 z-50 max-w-6xl mx-auto px-4">
+    <nav
+      style="display: flex; align-items: center; justify-content: space-between; background-color: #18181b !important; border: 1px solid #27272a !important; border-radius: 1rem; padding: 1rem 1.5rem; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);">
+
+      <!-- 1. Izquierda: Logo con Gradiente Corporativo Fijo -->
+      <div class="font-black text-transparent bg-gradient-brand"
+        style="font-size: 1.25rem; letter-spacing: -0.05em; min-width: fit-content; background-image: linear-gradient(to right, #818cf8, #c084fc, #f472b6) !important; background-clip: text !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important; display: inline-block;">
+        ACdesign.com
+      </div>
+
+      <!-- 🧪 SECCIÓN 2: ENLACES EN BLANCO BRILLANTE DE ALTO IMPACTO -->
+      <div class="hidden md:flex"
+        style="display: flex !important; align-items: center; justify-content: center; gap: 2rem; font-size: 0.75rem; font-weight: bold;">
+
+        <!-- Enlace Inicio -->
+        <a href="index.html"
+          style="display: inline-flex; align-items: center; gap: 0.35rem; color: #ffffff !important; text-decoration: none; vertical-align: middle;">
+          <svg xmlns="http://w3.org"
+            style="width: 1.2rem; height: 1.2rem; display: block; color: #ffffff !important; stroke: #ffffff !important;"
+            fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span style="color: #ffffff !important;">Inicio</span>
+        </a>
+
+        <!-- Enlace Soluciones -->
+        <a href="solucion.html"
+          style="display: inline-flex; align-items: center; gap: 0.35rem; color: #ffffff !important; text-decoration: none; vertical-align: middle;">
+          <svg xmlns="http://w3.org"
+            style="width: 1.2rem; height: 1.2rem; display: block; color: #ffffff !important; stroke: #ffffff !important;"
+            fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span style="color: #ffffff !important;">Soluciones</span>
+        </a>
+
+        <!-- Enlace Contacto -->
+        <a href="contacto.html"
+          style="display: inline-flex; align-items: center; gap: 0.35rem; color: #ffffff !important; text-decoration: none; vertical-align: middle;">
+          <svg xmlns="http://w3.org"
+            style="width: 1.2rem; height: 1.2rem; display: block; color: #ffffff !important; stroke: #ffffff !important;"
+            fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+          <span style="color: #ffffff !important;">Contacto</span>
+        </a>
+      </div>
+
+      <!-- 3. Derecha: Conmutador de Temas e Iniciar Proyecto -->
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="theme-btn" id="themeBtn" aria-label="Cambiar tema" onclick="toggleTheme()"
+          style="background: transparent; border: none; cursor: pointer;">
+          <svg id="themeIcon" xmlns="http://w3.org" viewBox="0 0 24 24"
+            style="width: 1.2rem; height: 1.2rem; fill: #ffffff !important; color: #ffffff !important; stroke: #ffffff !important;">
+            <path
+              d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-8.9 8.2-9.8.5-.1 1 .2 1.1.7.1.5-.2 1-.7 1.1-3.6.7-6.2 3.9-6.2 7.7 0 4.4 3.6 8 8 8 3.8 0 7-2.6 7.7-6.2.1-.5.6-.8 1.1-.7.5.1.8.6.7 1.1-.9 4.7-5 8.2-9.8 8.2z" />
+          </svg>
+        </button>
+
+        <a href="contacto.html"
+          style="background-color: #fafafa !important; color: #000000 !important; padding: 0.5rem 1rem; border-radius: 0.75rem; font-weight: bold; font-size: 0.75rem; text-decoration: none; white-space: nowrap;">
+          Iniciar Proyecto
+        </a>
+      </div>
+
+    </nav>
+  </header>
+
+
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-6xl mx-auto px-4" style="padding-top: 8rem; padding-bottom: 4rem;">
+    <!-- SECCIÓN ESTILO APPLE PROMO (Corregido: Añadida la clase bento-card-promo) -->
+    <div class="bento-card bento-card-promo"
+      style="border: 1px solid #27272a; border-radius: 1.5rem; padding: 3.5rem 2rem; text-align: center; overflow: hidden; position: relative;">
+
+      <span class="promo-badge"
+        style="color: #818cf8; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem;">✦
+        Ecosistema Digital</span>
+      <h2 class="promo-title"
+        style="font-size: 2.5rem; font-weight: 800; max-width: 600px; margin: 0.5rem auto 1.5rem auto; line-height: 1.2;">
+        Tu negocio adaptado al ecosistema digital moderno
+      </h2>
+
+      <!-- Iconos Redes Sociales -->
+      <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 3rem;">
+        <!-- Facebook SVG -->
+        <a href="#" class="social-icon">
+          <svg style="width:1.5rem; height:1.5rem;" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z" />
+          </svg>
+        </a>
+        <!-- Instagram SVG -->
+        <a href="#" class="social-icon">
+          <svg style="width:1.5rem; height:1.5rem;" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+          </svg>
+        </a>
+        <!-- LinkedIn SVG -->
+        <a href="#" class="social-icon">
+          <svg style="width:1.5rem; height:1.5rem;" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Contenedor de Mockups en Cascada -->
+      <div class="dispositivos-group"
+        style="display: flex; justify-content: center; align-items: flex-end; gap: 1rem; margin-top: 2rem;">
+        <img src="img/laptop.png" alt="Laptop" style="width: auto; height: 200px; transition: transform 0.3s ease;">
+        <img src="img/ipad.png" alt="iPad" style="width: auto; height: 250px; transition: transform 0.3s ease;">
+        <img src="img/iphone.png" alt="iPhone" style="width: auto; height: 180px; transition: transform 0.3s ease;">
+      </div>
+
+    </div>
+
+    <!-- ─── NUEVA SECCIÓN DE SOLUCIONES DE VENTA (BENTO GRID) ─── -->
+    <div class="bento-grid-solutions">
+
+      <!-- Tarjeta 1: Carrito de Compras / E-commerce -->
+      <div class="bento-card bento-sol">
+        <div class="bento-sol-content">
+          <div class="bento-sol-icon icon-indigo">
+            <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 0a2 2 0 110 4 2 2 0 010-4z" />
+            </svg>
+          </div>
+          <h3>E-commerce & Carritos Inmediatos</h3>
+          <p>Sistemas de pago integrados con pasarelas globales y flujos de compra optimizados para reducir el abandono
+            de carritos.</p>
+        </div>
+        <!-- Colores fijos de alto impacto con máxima prioridad -->
+        <span
+          style="position: absolute; bottom: 1.5rem; right: 2rem; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; color: #818cf8 !important; -webkit-text-fill-color: #818cf8 !important; pointer-events: none;">
+          Venta Directa
+        </span>
+      </div>
+
+
+
+      <!-- Tarjeta 2: Formulario de Ventas / Cotizadores -->
+      <div class="bento-card bento-sol">
+        <div class="bento-sol-content">
+          <div class="bento-sol-icon icon-emerald">
+            <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3>Formularios de Captación & Leads</h3>
+          <p>Estructuras interactivas de cualificación, cotizadores a medida y automatizaciones para servicios de alto
+            valor comercial.</p>
+        </div>
+        <!-- Colores fijos de alto impacto con máxima prioridad -->
+        <span
+          style="position: absolute; bottom: 1.5rem; right: 2rem; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; color: #818cf8 !important; -webkit-text-fill-color: #818cf8 !important; pointer-events: none;">
+          Alta Conversión
+        </span>
+      </div>
+
+
+
+
+
+    </div>
+
+  </main>
+
+   <!-- 📊 PIE DE PÁGINA: DISEÑO PLANO SIN ENLACES (IDÉNTICO A SOLUCIONES/CONTACTO) -->
+  <footer class="max-w-6xl mx-auto px-4" style="margin-top: 6rem; padding-bottom: 4rem;">
+    
+    <div style="margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--borde-color); display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+      <div>
+        <span class="font-black" style="font-size: 0.9rem; letter-spacing: -0.05em; color: var(--texto-principal);">ACdesign.com</span>
+        <p style="margin-top: 0.25rem; color: var(--texto-secundario); font-size: 0.813rem;">© 2026 Todos los derechos reservados.</p>
+      </div>
+    </div>
+
+  </footer>
+
+
+
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>

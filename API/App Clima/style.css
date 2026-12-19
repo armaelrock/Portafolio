@@ -1,0 +1,256 @@
+/* ==========================================
+   1. Estilos Base y Atmósfera de Fondo (NYSE Blur)
+   ========================================== */
+/* ==========================================
+   1. Estilos Base y Tu Nuevo Fondo Ilustrado
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px;
+  
+  /* ACTIVAMOS EL LAYOUT ASIMÉTRICO DERECHO */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* ¡EL CAMBIO CLAVE!: Empuja el contenedor al espacio vacío derecho */
+  
+  background-color: #0b2240; /* Azul base por si tarda en cargar */
+  
+  /* 🌟 ENLACE LOCAL: Asegúrate de que se llame exactamente como tu archivo bajado */
+  background-image: url('img/fondo\ app.svg'); /* Cambia la extensión si es .png o .webp */
+  
+  /* Ajustes para que el fondo cubra la pantalla perfecta de lado a lado */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Quitamos el body::before anterior para que este fondo no tenga blur y luzcan las caritas */
+
+/* ==========================================
+   2. El Contenedor Centrado en el Semicírculo Azul
+   ========================================== */
+.container {
+  width: 420px; 
+  height: 105px; /* Sigue firme tu truco de estiramiento elástico */
+  
+  background: rgba(11, 25, 44, 0.85); 
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+
+  /* ===================================================
+     🚀 ¡EL AJUSTE DE CENTRADO!
+     Subimos del 2% al 12% para empujar la "D" hacia la izquierda
+     y centrarla perfectamente en el semicírculo azul.
+     =================================================== */
+  margin-right: 12%; 
+
+  /* Tu fórmula de la D invertida real */
+  border-radius: 120px 0px 0px 120px; 
+  
+  /* Calibrado: Más aire a la izquierda para alejar los textos del borde curvo */
+  padding: 28px 32px 28px 65px; 
+  
+  transition: height 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+
+/* ... De aquí para abajo todo tu código de .search-box, .weather-box, etc., se queda EXACTAMENTE igual ... */
+
+
+/* Barra de Búsqueda Estilizada */
+.search-box {
+  width: 100%;
+  height: min-content;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.search-box i {
+  color: #00f0ff; /* Icono cian eléctrico */
+  font-size: 24px;
+}
+
+.search-box input {
+  background: transparent;
+  color: #fff;
+  width: 65%;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.search-box input::placeholder {
+  font-size: 17px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.search-box button {
+  cursor: pointer;
+  width: 46px;
+  height: 46px;
+  color: #0b0f19;
+  background: #ffffff;
+  border-radius: 50%;
+  font-size: 20px;
+  transition: 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-box button:hover {
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.15);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   3. Cajas del Clima Dinámicas (Se activan con el JS)
+   ========================================== */
+.weather-box {
+  text-align: center;
+  display: none; /* Se vuelve 'block' en el JS */
+}
+
+.weather-box img {
+  width: 55%;
+  margin-top: 30px;
+  filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.25));
+  animation: floatIcon 3s ease-in-out infinite; /* Icono flotante con vida */
+}
+
+.weather-box .temperature {
+  position: relative;
+  color: #ffffff;
+  font-size: 3.8rem;
+  font-weight: 800;
+  margin-top: 25px;
+  margin-left: -16px;
+  line-height: 1;
+}
+
+.weather-box .temperature span {
+  position: absolute;
+  margin-left: 4px;
+  font-size: 1.6rem;
+  color: #00f0ff;
+  font-weight: 400;
+}
+
+.weather-box .description {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+/* Panel Inferior de Humedad y Viento */
+.weather-details {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 35px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 20px;
+  display: none; /* Se vuelve 'flex' en el JS */
+}
+
+.weather-details .humidity, .weather-details .wind {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  height: 80px;
+}
+
+.weather-details .humidity {
+  padding-left: 10px;
+  justify-content: flex-start;
+}
+
+.weather-details .wind {
+  padding-right: 10px;
+  justify-content: flex-end;
+}
+
+.weather-details i {
+  color: #00f0ff;
+  font-size: 26px;
+  margin-right: 12px;
+}
+
+.weather-details span {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  display: block;
+}
+
+.weather-details p {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Pantalla de Error 404 */
+.not-found {
+  width: 100%;
+  text-align: center;
+  margin-top: 40px;
+  display: none;
+}
+
+.not-found img {
+  width: 65%;
+  filter: drop-shadow(0 0 15px rgba(239, 68, 68, 0.2));
+}
+
+.not-found p {
+  color: #ef4444;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+/* ==========================================
+   4. Animaciones de Entrada (Tu Animación Optimizada)
+   ========================================== */
+.fadeIn {
+  animation: 0.5s fadeInAnimation forwards;
+}
+
+@keyframes fadeInAnimation {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}

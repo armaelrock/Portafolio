@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.png">
+  <title>Terminal Analítica Cripto NYSE</title>
+
+  <script src="chart.js" defer></script>
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Encabezado con Título en Español + Selector de Banderas (México primero) -->
+    <div class="header-bar">
+      <h2 id="terminal-title">Resumen de Terminal de Mercado</h2>
+
+      <div class="lang-currency-switch" role="group" aria-label="Selector de idioma y moneda">
+        <!-- 1. MÉXICO PRIMERO (Activo por defecto) -->
+        <button id="btn-mxn" class="flag-btn active" data-lang="es" data-currency="MXN" title="Español / MXN">
+          <svg width="20" height="14" viewBox="0 0 3 2" aria-hidden="true">
+            <rect width="1" height="2" x="0" fill="#006847" />
+            <rect width="1" height="2" x="1" fill="#ffffff" />
+            <rect width="1" height="2" x="2" fill="#ce1126" />
+            <circle cx="1.5" cy="1" r="0.28" fill="#8c6239" />
+          </svg>
+          <span>MXN</span>
+        </button>
+
+        <!-- 2. EE. UU. SEGUNDO -->
+        <button id="btn-usd" class="flag-btn" data-lang="en" data-currency="USD" title="English / USD">
+          <svg width="20" height="14" viewBox="0 0 7410 3900" aria-hidden="true">
+            <rect width="7410" height="3900" fill="#b22234" />
+            <path d="M0,450H7410m0,600H0m0,600H7410m0,600H0m0,600H7410m0,600H0" stroke="#fff" stroke-width="300" />
+            <rect width="2964" height="2100" fill="#3c3b6e" />
+          </svg>
+          <span>USD</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- LADO IZQUIERDO: Tarjetas de Criptos -->
+    <div id="crypto-list"></div>
+
+    <!-- LADO DERECHO: Gráfica de Líneas Curvas -->
+    <div class="chart-wrapper">
+      <canvas id="cryptoChart"></canvas>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

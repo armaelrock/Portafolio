@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <link rel="stylesheet" href="style.css">
+  <title data-translate="title">09 Aspect Ratio Calculator</title>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Contenedor del selector de idioma (ES / EN) -->
+    <div class="language-container">
+      <button class="lang-btn active" id="btn-es">ES</button>
+      <span class="lang-separator">/</span>
+      <button class="lang-btn" id="btn-en">EN</button>
+    </div>
+
+    <h2>
+      <span data-translate="subtitle">Aspect Ratio</span>
+      <span data-translate="main-title">Calculator</span>
+    </h2>
+
+    <!-- Perillas 100% táctiles y giratorias -->
+    <div class="dials-wrapper">
+      <div class="dial-unit">
+        <div class="dial-wheel" id="dial-w" data-type="w">
+          <div class="dial-dot"></div>
+          <span class="dial-value" id="ratio-width">16</span>
+        </div>
+        <span class="dial-label" data-translate="label-w">RATIO W</span>
+      </div>
+
+      <span class="colon">:</span>
+
+      <div class="dial-unit">
+        <div class="dial-wheel" id="dial-h" data-type="h">
+          <div class="dial-dot"></div>
+          <span class="dial-value" id="ratio-height">9</span>
+        </div>
+        <span class="dial-label" data-translate="label-h">RATIO H</span>
+      </div>
+    </div>
+
+    <!-- Dimensiones en píxeles abajo -->
+    <div class="box">
+      <div class="wrapper-2">
+        <label for="width" data-translate="width-label">Width:</label>
+        <input type="number" id="width" value="1280" min="1">
+      </div>
+      <div class="wrapper-3">
+        <label for="height" data-translate="height-label">Height:</label>
+        <input type="number" id="height" value="720" min="1">
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <title>23 Speed Memory - Hardcore 16-Bit</title>
+</head>
+
+<body>
+
+  <div class="wrapper">
+    
+    <!-- Tablero Central Limpio de 4x4 (16 Pads Neón) -->
+    <div class="container">
+      <div class="memory-grid">
+        <div class="pad orange" id="pad-0"></div>
+        <div class="pad blue" id="pad-1"></div>
+        <div class="pad yellow" id="pad-2"></div>
+        <div class="pad red" id="pad-3"></div>
+        <div class="pad purple" id="pad-4"></div>
+        <div class="pad cyan" id="pad-5"></div>
+        <div class="pad green" id="pad-6"></div>
+        <div class="pad pink" id="pad-7"></div>
+        <div class="pad white" id="pad-8"></div>
+        <div class="pad light-blue" id="pad-9"></div>
+        <div class="pad lime" id="pad-10"></div>
+        <div class="pad gold" id="pad-11"></div>
+        <div class="pad magenta" id="pad-12"></div>
+        <div class="pad violet" id="pad-13"></div>
+        <div class="pad emerald" id="pad-14"></div>
+        <div class="pad ruby" id="pad-15"></div>
+      </div>
+    </div>
+
+    <!-- Consola de Comandos Flotante con Botón Integrado -->
+    <div id="final-value">
+      <div class="lang-selector">
+        <button id="lang-es" class="lang-btn active">ES</button>
+        <button id="lang-en" class="lang-btn">EN</button>
+      </div>
+
+      <div id="console-screen">
+        <p id="score-result">CLICK START TO CHALLENGE YOUR SPEED</p>
+      </div>
+      
+      <div class="score-display">
+        <p>SCORE: <span id="score">00</span></p>
+      </div>
+
+      <!-- El botón de disparo ahora vive en el hardware del panel -->
+      <button id="start-btn">COMIENZA</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

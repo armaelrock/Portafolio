@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <title>Consola Traductora</title>
+</head>
+<body>
+
+  <div class="wrapper">
+    <header>
+      <span id="appTitle">Consola Traductora</span>
+      <button type="button" id="sfxBtn" class="sfx-toggle active">🔊 SFX: ON</button>
+    </header>
+
+    <div class="console-body">
+      <!-- Barra de selección de idiomas -->
+      <div class="lang-bar">
+        <div class="outer">
+          <select id="fromLang">
+            <option value="es" selected>Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <button type="button" id="swapBtn" class="icon-btn swap-btn" title="Intercambiar idiomas">⇄</button>
+
+        <div class="outer">
+          <select id="toLang">
+            <option value="en" selected>English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cajas de texto -->
+      <div class="text-boxes">
+        <div class="box">
+          <div class="box-header">
+            <span id="fromLabel">Texto original</span>
+            <div class="box-actions">
+              <button type="button" id="clearBtn" class="mini-btn" title="Limpiar texto">✕</button>
+              <button type="button" id="speakFromBtn" class="mini-btn" title="Escuchar original">🔊</button>
+            </div>
+          </div>
+          <textarea id="fromText" placeholder="Escribe o pega el texto aquí..."></textarea>
+        </div>
+
+        <div class="box">
+          <div class="box-header">
+            <span id="toLabel">Traducción</span>
+            <div class="box-actions">
+              <button type="button" id="copyBtn" class="mini-btn" title="Copiar traducción">📋</button>
+              <button type="button" id="speakToBtn" class="mini-btn" title="Escuchar traducción">🔊</button>
+            </div>
+          </div>
+          <textarea id="toText" placeholder="La traducción aparecerá aquí..." readonly></textarea>
+        </div>
+      </div>
+
+      <button type="button" id="translateBtn" class="main-btn">Traducir Texto</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

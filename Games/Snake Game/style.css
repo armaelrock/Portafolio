@@ -1,0 +1,210 @@
+@import url('https://googleapis.com');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Open Sans', sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #0b0e17;
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
+  background-size: 35px 35px;
+  gap: 20px;
+}
+
+.game-title {
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  text-shadow: 
+    0 0 10px #00f3ff,
+    0 0 20px #00f3ff,
+    0 0 40px rgba(0, 243, 255, 0.6);
+}
+
+.wrapper {
+  width: 65vmin;
+  height: 75vmin;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+  background: #101522;
+  border-radius: 6px;
+  border: 2px solid #00f3ff;
+  box-shadow: 
+    0 0 18px rgba(0, 243, 255, 0.5),
+    inset 0 0 15px rgba(0, 243, 255, 0.15);
+}
+
+.game-details {
+  color: #a5f3fc;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  background: #0d121d;
+  border-bottom: 1px solid rgba(0, 243, 255, 0.35);
+  text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+}
+
+.play-board {
+  height: 100%;
+  width: 100%;
+  display: grid;
+  background: #121726;
+  grid-template: repeat(30, 1fr) / repeat(30, 1fr);
+}
+
+.play-board .food {
+  background: #ff004c;
+  border-radius: 3px;
+  box-shadow: 
+    0 0 8px #ff004c,
+    0 0 16px rgba(255, 0, 76, 0.8);
+}
+
+.play-board .head {
+  background: #00f3ff;
+  border-radius: 2px;
+  box-shadow: 
+    0 0 8px #00f3ff,
+    0 0 14px rgba(0, 243, 255, 0.6);
+}
+
+/* Controles siempre visibles */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  background: #0d121d;
+  border-top: 1px solid rgba(0, 243, 255, 0.35);
+}
+
+.controls i {
+  padding: 18px 0;
+  text-align: center;
+  font-size: 1.3rem;
+  color: #00f3ff;
+  width: calc(100% / 4);
+  cursor: pointer;
+  border-right: 1px solid rgba(0, 243, 255, 0.25);
+  transition: background 0.2s, text-shadow 0.2s;
+}
+
+.controls i:last-child {
+  border-right: none;
+}
+
+.controls i:hover,
+.controls i:active {
+  background: rgba(0, 243, 255, 0.15);
+  text-shadow: 0 0 12px #00f3ff;
+}
+
+/* --- VENTANA MODAL GAME OVER ESTILO XO --- */
+.game-over-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.65);
+  display: none; /* Se activa con JS al perder */
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.game-over-modal.active {
+  display: flex;
+}
+
+.modal-box {
+  background: #0c0f18;
+  border: 2px solid #ff004c;
+  box-shadow: 
+    0 0 25px rgba(255, 0, 76, 0.75),
+    inset 0 0 15px rgba(255, 0, 76, 0.2);
+  padding: 35px 45px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-width: 280px;
+}
+
+.modal-box h2 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.modal-box p {
+  color: #e2e8f0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.restart-btn {
+  background: #ff004c;
+  color: #ffffff;
+  border: none;
+  padding: 14px 32px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 0 15px rgba(255, 0, 76, 0.6);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.restart-btn:hover {
+  background: #ff1a5e;
+  box-shadow: 0 0 25px rgba(255, 0, 76, 0.95);
+  transform: scale(1.03);
+}
+
+.restart-btn:active {
+  transform: scale(0.98);
+}
+
+@media screen and (max-width: 800px) {
+  .game-title {
+    font-size: 1.6rem;
+    letter-spacing: 4px;
+  }
+
+  .wrapper {
+    width: 90vmin;
+    height: 115vmin;
+  }
+
+  .game-details {
+    font-size: 0.95rem;
+    padding: 14px 20px;
+  }
+
+  .controls i {
+    padding: 15px 0;
+    font-size: 1.1rem;
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="img/ACdeisng.ico">
+  <title>02 Consola Guía</title>
+</head>
+
+<body>
+  <!-- CONTENEDOR PRINCIPAL PANORÁMICO DE TU SUITE -->
+  <div class="wrapper">
+    <div class="lang-selector">
+      <button class="lang-btn" id="sfxToggleBtn" onclick="toggleSFX()">🔊 ON</button>
+      <button class="lang-btn active" onclick="setLanguage('es')">ES</button>
+      <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+    </div>
+
+    <h1 id="appTitle" data-translate="title"><span class="radar-icon">📡</span> Consola Guía</h1>
+
+    <div class="content">
+      <div class="search-box">
+        <input type="text" class="type-input" id="mapSearch" placeholder="Buscar nodo..." spellcheck="false" />
+        <button class="cyber-btn" id="searchBtn" data-translate="btn_search">Escanear</button>
+      </div>
+
+      <!-- Contenedor del mapa de Google Maps -->
+      <div id="map"></div>
+
+      <div class="info">
+        <p class="status"><span data-translate="status">🛰️ Satélite:</span> <span>ONLINE</span></p>
+        <p class="coords"><span data-translate="coords">📍 Coordenadas:</span> <span>19.2624, -98.8911</span></p>
+        <p class="node-name"><span data-translate="node">Sector:</span> <span>NODO_BASE_02</span></p>
+      </div>
+
+      <div class="buttons">
+        <button class="reset" id="resetMap" data-translate="btn_reset">Reiniciar Enlace</button>
+        <button class="showhint" id="toggleGrid" data-translate="btn_grid">Modo Radar</button>
+      </div>
+    </div>
+
+    <div class="cyber-modal" id="cyberModal">
+      <div class="modal-box">
+        <h2 class="modal-title" id="modalTitle">SYSTEM ALERT</h2>
+        <p class="modal-text" id="modalText">Estableciendo enlace de satélite...</p>
+        <button class="modal-btn" id="modalCloseBtn" data-translate="btn_accept">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cargamos la API de Google Maps que ya tienes funcional -->
+  <script src="scrypt.js"></script>
+  <script src="https://googleapis.com" async defer></script>
+</body>
+
+</html>

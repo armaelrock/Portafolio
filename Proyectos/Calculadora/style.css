@@ -1,0 +1,117 @@
+/* Corregida la importación para traer la fuente 'Fira Code' real desde Google Fonts */
+@import url('https://googleapis.com');
+
+:root {
+  --primary-color: #ff9933; /* Tu icónico Naranja */
+  --bg-color: #0b0d10;      /* Fondo oscuro terminal */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.calculator {
+  font-family: 'Fira Code', 'Courier New', monospace;
+  background-color: #12131A; /* Fondo de la consola */
+  padding: 30px 20px 20px 20px;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  border-radius: 8px; /* Bordes menos redondeados, más industriales */
+  border: 1px solid #222533; /* Borde sutil del contenedor */
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.sound-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
+
+.sfx-toggle {
+  border: 1px solid #22a8cd;
+  padding: 4px 12px;
+  border-radius: 4px;
+  color: #22a8cd;
+  font-size: 0.75rem;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.sfx-toggle:hover {
+  background-color: rgba(34, 168, 205, 0.1);
+  box-shadow: 0 0 8px rgba(34, 168, 205, 0.3);
+}
+
+#display {
+  background-color: #1E202B; /* Fondo idéntico a los inputs de tu app de tareas */
+  color: #FFC812; /* Texto amarillo neón de consola */
+  text-align: right;
+  font-size: 50px;
+  font-family: 'Fira Code', 'Courier New', monospace; /* Cambiado a Fira Code */
+  border: 1px solid #2C2F40;
+  border-radius: 6px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+#buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+#buttons button {
+  background-color: #1E202B; /* Botones oscuros integrados */
+  color: #A4A7BD; /* Texto gris claro */
+  font-family: 'Fira Code', 'Courier New', monospace; /* Cambiado a Fira Code */
+  font-weight: bold;
+  font-size: 24px;
+  text-align: center;
+  height: 65px;
+  border-radius: 6px; /* Cuadrados con esquinas ligeramente suaves */
+  border: 1px solid #2C2F40;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+/* Efectos al pasar el mouse y dar click estilo terminal */
+#buttons button:hover {
+  background-color: #252836;
+  color: #FFF;
+  border-color: #4B4E63;
+}
+
+#buttons button:active {
+  transform: scale(0.96);
+}

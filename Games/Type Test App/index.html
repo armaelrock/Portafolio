@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <title data-translate="title">Typing Test</title>
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Contenedor del selector de idioma (ES / EN) integrado en la caja -->
+    <div class="language-container">
+      <button class="lang-btn" id="btn-es">ES</button>
+      <span class="lang-separator">/</span>
+      <button class="lang-btn active" id="btn-en">EN</button>
+    </div>
+
+    <div class="stats">
+      <p><span data-translate="stat-time">Time:</span> <span id="timer">60s</span></p>
+      <p><span data-translate="stat-mistakes">Mistakes:</span> <span id="mistakes">0</span></p>
+    </div>
+
+    <!-- Contenedor donde se dibuja la frase o el mensaje de bienvenida cibernético -->
+    <div id="quote" style="margin-bottom: 15px; font-size: 1.2rem; min-height: 40px;"></div>
+
+    <textarea id="quote-input" rows="3" placeholder="Type here when the test starts..." spellcheck="false"
+      disabled></textarea>
+
+    <div class="buttons-wrapper">
+      <button id="start-test" onclick="startTest()" data-translate="btn-start">Start Test</button>
+      <button id="stop-test" onclick="togglePause()" style="display: none;" data-translate="btn-pause">Pause</button>
+      <button id="toggle-sound" type="button">🔊 <span data-translate="sound-on">Sound: ON</span></button>
+    </div>
+
+    <div class="result" style="display: none;">
+      <h3 data-translate="result-title">Results</h3>
+      <div class="wrapper">
+        <p><span data-translate="res-accuracy">Accuracy:</span> <span id="accuracy">0%</span></p>
+        <p><span data-translate="res-speed">Speed:</span> <span id="wpm">0 wpm</span></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

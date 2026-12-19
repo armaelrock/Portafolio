@@ -1,0 +1,297 @@
+@import url('https://googleapis.com');
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+
+body {
+  background-color: #0f1115;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 40px;
+}
+
+
+/* Ventana flotante de herramientas */
+.wrapper {
+  position: fixed;
+  top: 25px;
+  left: 25px;
+  z-index: 1000;
+  background-color: #1a1d24;
+  width: 360px;
+  padding: 16px 24px 24px 24px; /* Ajustamos padding superior */
+  border-radius: 14px;
+  border: 1px solid #2a2e39;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+  user-select: none; /* 🚫 Evita que se seleccione el texto al arrastrar */
+  -webkit-user-select: none;
+}
+
+/* Barra de agarre de la ventana */
+.window-handle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2a2e39;
+  cursor: move;
+}
+
+.handle-dots {
+  color: #4b5563;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* Ajuste fino al selector de idiomas para alinearlo en la barra */
+.language-switcher {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+
+h2 {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #111419;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #222630;
+}
+
+.opt-section {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.slider {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.slider-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #8a2be2;
+  height: 4px;
+  cursor: pointer;
+}
+
+span {
+  font-size: 12px;
+  color: #8a2be2;
+  font-weight: 800;
+  min-width: 18px;
+}
+
+.tools-section {
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #222630;
+  border-bottom: 1px solid #222630;
+  padding: 8px 0;
+}
+
+.color-picker-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  width: 45px;
+  height: 32px;
+  border: none;
+  cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border-radius: 4px;
+  border: 2px solid #2a2e39;
+}
+
+.btn-group {
+  display: flex;
+  gap: 4px;
+  background-color: #1a1d24;
+  padding: 3px;
+  border-radius: 6px;
+  border: 1px solid #2a2e39;
+}
+
+button {
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-group button.active {
+  background-color: #2a2e39;
+  color: #fff;
+}
+
+.action-section {
+  gap: 8px;
+}
+
+.btn-primary {
+  flex: 2;
+  background-color: #8a2be2;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #7623c2;
+}
+
+.btn-danger {
+  flex: 1;
+  background-color: #e11d48;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background-color: #be123c;
+}
+
+/* Configuración de los pixeles*/
+.gridRow {
+  display: flex;
+}
+
+.gridCol {
+  border: 0.5px solid rgba(15, 17, 21, 0.3);
+  background-color: #ffffff;
+  cursor: crosshair;
+  user-select: none;
+}
+
+
+.gridCol:hover {
+  outline: 1px solid #8a2be2;
+  z-index: 10;
+}
+
+
+#undo-btn:hover {
+  background-color: #2563eb !important;
+}
+
+#save-btn:hover {
+  background-color: #059669 !important;
+}
+
+
+.action-section-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.action-row button {
+  flex: 1;
+}
+
+/* Colores para los nuevos botones */
+.btn-undo {
+  background-color: #3b82f6;
+  color: #fff;
+}
+
+.btn-undo:hover {
+  background-color: #2563eb;
+}
+
+.btn-save {
+  background-color: #10b981;
+  color: #fff;
+}
+
+.btn-save:hover {
+  background-color: #059669;
+}
+
+/* Selector de idiomas*/
+.language-switcher {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: -10px;
+}
+
+.lang-btn {
+  background-color: #111419;
+  color: #94a3b8;
+  border: 1px solid #222630;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+  background-color: #2a2e39;
+  color: #fff;
+}
+
+.lang-btn.active {
+  background-color: #8a2be2;
+  color: #fff;
+  border-color: #8a2be2;
+}

@@ -1,0 +1,9 @@
+Hola, retomamos nuestro proyecto "Consola de Cotizaciones" (Quotation Console) en HTML, CSS y JS puro con estética cyber/retro oscura (naranja #f59e0b y cian #22d3ee).
+Estado actual de la app:
+• Tarjeta Izquierda (COSTOS / GASTOS): Inputs con etiquetas naranja para Nombre del producto:, Cantidad / Unidades: (con botones ▲/▼ cian) y Precio unitario:, más botón Agregar Costo.
+• Tarjeta Derecha (PRECIO Y MARGEN): Cálculo automático por % de ganancia (calculateByMargin()) o precio manual al cliente (Establecer Precio).
+• Barra Central: Muestra PRECIO AL CLIENTE, COSTO TOTAL y GANANCIA NETA (con % real y color verde/rojo dinámico).
+• Lista Inferior (DESGLOSE DE COSTOS): Lista editable/eliminable con botón Exportar Excel / CSV (exportToCSV()).
+• Extras: Sistema bilingüe (IDIOMA: ESP / LANG: ENG), audio sintetizado de 8-bits con Web Audio API (SFX: ON/OFF) e íconos de Font Awesome.
+Ya se la enseñé a varias personas y me dieron este feedback para mejorarla:
+[Pega aquí lo que te dijeron]

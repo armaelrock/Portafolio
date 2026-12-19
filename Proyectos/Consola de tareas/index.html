@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <link rel="stylesheet" href="style.css">
+  <title>MI Consola de Tareas</title>
+</head>
+
+<body>
+  <div class="contenedor">
+    <h1 class="titulo-app">📒 Consola de tareas</h1>
+    <div class="pestanas">
+      <button class="pestana activa" onclick="cambiarFiltro('todas', this)">Todas</button>
+      <button class="pestana" onclick="cambiarFiltro('pendientes', this)">Pendientes</button>
+      <button class="pestana" onclick="cambiarFiltro('completadas', this)">Listas</button>
+    </div>
+
+    <!-- CUERPO DE LA APP CON EL ESPACIADO CORRECTO -->
+    <div class="cuerpo-app">
+
+      <!-- ENCABEZADO SUPERIOR RESTAURADO Y SIMÉTRICO -->
+      <div class="encabezado-superior">
+        <h2 id="titulo-seccion" class="titulo-seccion">Mis Tareas</h2>
+
+        <!-- CONTROLES DE AUDIO, IDIOMA Y AVISOS -->
+        <div class="controles-panel">
+          <button class="btn-mini" id="btn-lang">
+            <span id="txt-lang-display">🌐 ESP</span>
+          </button>
+
+          <button class="btn-mini activo" id="btn-sound">
+            <span id="txt-sfx-display">🔊 SFX: ON</span>
+          </button>
+
+          <button class="btn-mini" id="btn-avisos">
+            <span id="txt-avisos-display">🔔 Avisos</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="resumen-tareas" class="subtitulo">0 de 0 completadas (0%)</p>
+
+      <div class="barra-progreso-fondo">
+        <div id="barra-progreso" class="barra-progreso-relleno"></div>
+      </div>
+
+
+      <div class="entrada-grupo">
+        <input type="text" id="nueva-tarea" placeholder="Escribe una nueva tarea...">
+
+        <div class="fila-opciones">
+          <div class="campo-caja">
+            <label for="fecha-tarea" class="etiqueta-campo">Fecha y hora límite</label>
+            <input type="datetime-local" id="fecha-tarea">
+          </div>
+
+          <div class="campo-caja">
+            <label for="prioridad-tarea" class="etiqueta-campo">Prioridad</label>
+            <select id="prioridad-tarea">
+              <option value="baja">Baja</option>
+              <option value="media" selected>Normal</option>
+              <option value="alta">Urgente</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-agregar">Agregar Tarea</button>
+      </div>
+
+      <ul id="lista-tareas"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

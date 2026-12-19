@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <link rel="stylesheet" href="style.css">
+  <title>Módulo de Conversión</title>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2 id="titulo-app">💸Módulo de Conversión</h2>
+
+    <!-- 🎮 PANEL DE CONTROL: Audio e Idioma -->
+    <div class="sound-wrapper" style="display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 15px;">
+      <!-- Botón de Idioma -->
+      <div class="lang-toggle" id="btn-lang"
+        style="display: flex; align-items: center; border: 1px solid #ff9933; padding: 4px 10px; border-radius: 4px; color: #ff9933; font-size: 0.75rem; cursor: pointer; user-select: none;">
+        <span>🌐 IDIOMA: ESP</span>
+      </div>
+      <!-- Botón de Audio -->
+      <div class="sfx-toggle" id="btn-sound">
+        <span>🔊 SFX: ON</span>
+      </div>
+    </div>
+
+    <!-- SECCIÓN AMOUNT -->
+    <div class="campo-grupo">
+      <p class="label-text" id="lbl-amount">Cantidad</p>
+      <input type="number" id="cantidad-uno" placeholder="0" value="1">
+    </div>
+
+    <!-- SECCIÓN FROM -->
+    <div class="campo-grupo">
+      <p class="label-text" id="lbl-from">De</p>
+      <div class="input-block">
+        <img id="img-uno" src="https://flagcdn.com" alt="flag">
+        <select id="moneda-uno">
+          <option value="AED">AED</option>
+          <option value="ARS">ARS</option>
+          <option value="AUD">AUD</option>
+          <option value="BGN">BGN</option>
+          <option value="BRL">BRL</option>
+          <option value="CAD">CAD</option>
+          <option value="CHF">CHF</option>
+          <option value="CLP">CLP</option>
+          <option value="CNY">CNY</option>
+          <option value="COP">COP</option>
+          <option value="CZK">CZK</option>
+          <option value="DKK">DKK</option>
+          <option value="DOP">DOP</option>
+          <option value="EGP">EGP</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="HKD">HKD</option>
+          <option value="IDR">IDR</option>
+          <option value="ILS">ILS</option>
+          <option value="INR">INR</option>
+          <option value="JPY">JPY</option>
+          <option value="KRW">KRW</option>
+          <option value="MXN">MXN</option>
+          <option value="NOK">NOK</option>
+          <option value="NZD">NZD</option>
+          <option value="PEN">PEN</option>
+          <option value="PHP">PHP</option>
+          <option value="PKR">PKR</option>
+          <option value="PLN">PLN</option>
+          <option value="RUB">RUB</option>
+          <option value="SAR">SAR</option>
+          <option value="SEK">SEK</option>
+          <option value="SGD">SGD</option>
+          <option value="THB">THB</option>
+          <option value="TRY">TRY</option>
+          <option value="TWD">TWD</option>
+          <option value="USD" selected>USD</option>
+          <option value="ZAR">ZAR</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ICONO DE INTERCAMBIO (FLECHAS CIAN) -->
+    <div class="reverse-wrapper">
+      <div id="taza" class="reverse-btn">⇅</div>
+    </div>
+
+    <!-- SECCIÓN TO -->
+    <div class="campo-grupo">
+      <p class="label-text" id="lbl-to">A</p>
+      <div class="input-block">
+        <img id="img-dos" src="https://flagcdn.com" alt="flag">
+        <select id="moneda-dos">
+          <option value="AED">AED</option>
+          <option value="ARS">ARS</option>
+          <option value="AUD">AUD</option>
+          <option value="BGN">BGN</option>
+          <option value="BRL">BRL</option>
+          <option value="CAD">CAD</option>
+          <option value="CHF">CHF</option>
+          <option value="CLP">CLP</option>
+          <option value="CNY">CNY</option>
+          <option value="COP">COP</option>
+          <option value="CZK">CZK</option>
+          <option value="DKK">DKK</option>
+          <option value="DOP">DOP</option>
+          <option value="EGP">EGP</option>
+          <option value="EUR" selected>EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="HKD">HKD</option>
+          <option value="IDR">IDR</option>
+          <option value="ILS">ILS</option>
+          <option value="INR">INR</option>
+          <option value="JPY">JPY</option>
+          <option value="KRW">KRW</option>
+          <option value="MXN">MXN</option>
+          <option value="NOK">NOK</option>
+          <option value="NZD">NZD</option>
+          <option value="PEN">PEN</option>
+          <option value="PHP">PHP</option>
+          <option value="PKR">PKR</option>
+          <option value="PLN">PLN</option>
+          <option value="RUB">RUB</option>
+          <option value="SAR">SAR</option>
+          <option value="SEK">SEK</option>
+          <option value="SGD">SGD</option>
+          <option value="THB">THB</option>
+          <option value="TRY">TRY</option>
+          <option value="TWD">TWD</option>
+          <option value="USD">USD</option>
+          <option value="ZAR">ZAR</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- PANTALLA DE RESULTADOS DE CONSOLA -->
+    <div class="result-box">
+      <div class="cambio" id="cambio">[SISTEMA LISTO]</div>
+      <input type="hidden" id="cantidad-dos">
+    </div>
+
+    <!-- BOTÓN LARGO DE EJECUCIÓN -->
+    <button class="btn-submit" id="btn-execute">Get Exchange Rate</button>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

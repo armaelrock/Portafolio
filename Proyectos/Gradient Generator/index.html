@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <title data-translate="title">20 Gradient Generator</title>
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Barra superior estilo ventana de sistema con puntitos y selector unificado -->
+    <div class="window-header">
+      <div class="window-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="language-switcher">
+        <button class="lang-btn active" id="btn-es">ES</button>
+        <button class="lang-btn" id="btn-en">EN</button>
+      </div>
+    </div>
+
+    <h2 data-translate="main-title">Gradient Generator</h2>
+
+    <!-- 1. Tipo de degradado (Lineal, Radial, Cónico) -->
+    <div class="section-label" data-translate="lbl-type">TYPE</div>
+    <div class="type-buttons">
+      <button class="type-btn active" data-type="linear" data-translate="type-linear">Linear</button>
+      <button class="type-btn" data-type="radial" data-translate="type-radial">Radial</button>
+      <button class="type-btn" data-type="conic" data-translate="type-conic">Conic</button>
+    </div>
+
+    <!-- 2. Barra interactiva tipo Illustrator -->
+    <div class="section-label">
+      <span data-translate="lbl-bar">GRADIENT BAR</span>
+      <span class="hint" data-translate="hint-bar">(Click bar to add stop)</span>
+    </div>
+    <div class="gradient-bar-wrapper">
+      <div id="gradient-bar" class="gradient-bar"></div>
+    </div>
+
+    <!-- 3. Controles del punto (Stop) seleccionado -->
+    <!-- 3. Controles del punto (Stop) seleccionado con flechas cyberpunk personalizadas -->
+    <div class="stop-controls">
+      <div class="control-box">
+        <label data-translate="lbl-color">COLOR</label>
+        <input type="color" id="stop-color" value="#7986cb">
+      </div>
+
+      <!-- Ubicación con controles personalizados -->
+      <div class="control-box">
+        <label data-translate="lbl-location">LOCATION (%)</label>
+        <div class="cyber-number-wrapper">
+          <input type="number" id="stop-pos" min="0" max="100" value="0">
+          <div class="spin-buttons-group">
+            <button class="spin-cyber-btn"
+              onclick="document.getElementById('stop-pos').stepUp(); document.getElementById('stop-pos').dispatchEvent(new Event('input'))">▲</button>
+            <button class="spin-cyber-btn"
+              onclick="document.getElementById('stop-pos').stepDown(); document.getElementById('stop-pos').dispatchEvent(new Event('input'))">▼</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opacidad con controles personalizados -->
+      <div class="control-box">
+        <label data-translate="lbl-opacity">OPACITY (%)</label>
+        <div class="cyber-number-wrapper">
+          <input type="number" id="stop-opacity" min="0" max="100" value="100">
+          <div class="spin-buttons-group">
+            <button class="spin-cyber-btn"
+              onclick="document.getElementById('stop-opacity').stepUp(); document.getElementById('stop-opacity').dispatchEvent(new Event('input'))">▲</button>
+            <button class="spin-cyber-btn"
+              onclick="document.getElementById('stop-opacity').stepDown(); document.getElementById('stop-opacity').dispatchEvent(new Event('input'))">▼</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="delete-stop" title="Eliminar color">✕</button>
+    </div>
+
+
+    <!-- 4. Ángulo y Direcciones -->
+    <div id="angle-section">
+      <div class="angle-header">
+        <span class="section-label" data-translate="lbl-angle">ANGLE</span>
+        <span id="angle-val" class="angle-badge">180°</span>
+      </div>
+      <input type="range" id="angle-slider" min="0" max="360" value="180">
+
+      <div class="buttons">
+        <button onclick="setAngle(0, this)" title="Top">↑</button>
+        <button class="active" onclick="setAngle(180, this)" title="Bottom">↓</button>
+        <button onclick="setAngle(90, this)" title="Right">→</button>
+        <button onclick="setAngle(270, this)" title="Left">←</button>
+        <button onclick="setAngle(45, this)" title="Top Right">↗</button>
+        <button onclick="setAngle(225, this)" title="Bottom Left">↙</button>
+        <button onclick="setAngle(135, this)" title="Bottom Right">↘</button>
+        <button onclick="setAngle(315, this)" title="Top Left">↖</button>
+      </div>
+    </div>
+
+    <!-- 5. Salida de código CSS -->
+    <div class="section-label" data-translate="lbl-output">CSS OUTPUT</div>
+    <div class="output">
+      <textarea id="code" rows="3" readonly></textarea>
+      <button id="copy" onclick="copyText()" data-translate="btn-copy">Copy</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

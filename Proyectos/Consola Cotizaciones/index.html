@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <link rel="stylesheet" href="style.css">
+  <title>Consola de Cotizaciones</title>
+</head>
+
+<body>
+  <div class="wrapper">
+    <!-- Barra Superior -->
+    <header class="top-bar">
+      <div class="title-group">
+        <h1><i class="fa-solid fa-computer"></i>CONSOLA DE COTIZACIONES</h1>
+        <p class="subtitle"><i class="fa-solid fa-circle-check"></i> Datos financieros sincronizados al 100%</p>
+      </div>
+
+      <div class="controls-group">
+        <button type="button" id="btn-lang" class="btn-outline btn-orange" onclick="toggleLanguage()">
+          <i class="fa-solid fa-globe"></i> <span id="lang-text">IDIOMA: ESP</span>
+        </button>
+
+        <button type="button" id="toggle-sound" class="btn-outline btn-cyan">
+          <i class="fa-solid fa-volume-high"></i> <span id="sound-status-text">SFX: ON</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Contenedor de 2 Columnas -->
+      <div class="sub-container">
+
+        <!-- Tarjeta 1 (Izquierda)  Costos / Gastos -->
+        <div class="user-amount-container">
+          <h3><i class="fa-solid fa-cart-shopping"></i> COSTOS / GASTOS</h3>
+          <p class="hide error" id="product-title-error">
+            <i class="fa-solid fa-triangle-exclamation"></i> Error: Campos vacíos o incorrectos
+          </p>
+
+          <label for="product-title"
+            style="display: block; font-size: 0.85em; color: #ff9f43; margin-bottom: 0.4em; font-weight: 500;">
+            Nombre del producto:
+          </label>
+          <input type="text" class="product-title" id="product-title" placeholder="Producto o servicio">
+
+
+          <label for="product-quantity"
+            style="display: block; font-size: 0.85em; color: #ff9f43; margin-bottom: 0.4em; font-weight: 500;">
+            Cantidad / Unidades:
+          </label>
+          <div class="custom-number-input">
+            <input type="number" id="product-quantity" placeholder="Cantidad" value="1" min="1">
+            <div class="spin-buttons">
+              <button type="button" class="spin-btn" onclick="changeQty(1)">▲</button>
+              <button type="button" class="spin-btn" onclick="changeQty(-1)">▼</button>
+            </div>
+          </div>
+
+          <!-- Selector de Modo - Por Pieza vs Por Paquete -->
+          <label style="display: block; font-size: 0.85em; color: #ff9f43; margin-bottom: 0.4em; font-weight: 500;"
+            id="price-mode-label">
+            Tipo de cobro / costo:
+          </label>
+          <div class="qty-presets" style="margin-top: 0;">
+            <label class="preset-radio">
+              <input type="radio" name="price-mode" value="unit" checked onclick="updatePriceModeLabel()">
+              <span id="mode-unit-text">Por Pieza</span>
+            </label>
+            <label class="preset-radio">
+              <input type="radio" name="price-mode" value="package" onclick="updatePriceModeLabel()">
+              <span id="mode-package-text">Por Paquete</span>
+            </label>
+          </div>
+
+          <label for="user-amount"
+            style="display: block; font-size: 0.85em; color: #ff9f43; margin-bottom: 0.4em; font-weight: 500;">
+            Precio por pieza ($):
+          </label>
+          <input type="number" id="user-amount" placeholder="$ 100.00">
+
+          <button class="submit" id="check-amount">Agregar Costo</button>
+        </div>
+
+        <!-- Tarjeta 2 (Derecha) -->
+        <div class="total-amount-container">
+          <h3><i class="fa-solid fa-money-bill-1-wave"></i> PRECIO Y MARGEN</h3>
+          <p class="hide error" id="budget-error">
+            <i class="fa-solid fa-triangle-exclamation"></i> Error: Ingresa un monto o % válido
+          </p>
+
+          <!-- Subtotal automático acumulado -->
+          <label for="total-costs-input"
+            style="display: block; font-size: 0.85em; color: #ff9f43; margin-bottom: 0.4em; font-weight: 500;">
+            Total de cantidades y precio unitario:
+          </label>
+          <div class="percent-row">
+            <input type="text" id="total-costs-input" placeholder="$0.00" readonly
+              style="color: #38bdf8; font-weight: bold; border-color: #1e293b; cursor: default;">
+          </div>
+
+          <!-- Calcular por porcentaje de ganancia -->
+          <label for="profit-percent"
+            style="display: block; font-size: 0.85em; color: #ff9f43; margin-bottom: 0.4em; font-weight: 500;">
+            Porcentaje de ganancia (%):
+          </label>
+          <div class="percent-row">
+            <input type="number" id="profit-percent" placeholder="Ej. % 30" min="0">
+            <button type="button" class="btn-calc-percent" id="calc-percent-btn" onclick="calculateByMargin()">
+              Calcular
+            </button>
+          </div>
+
+          <!-- Precio cerrado manual o ajustado -->
+          <label for="total-amount"
+            style="display: block; font-size: 0.85em; color: #ff9f43; margin-bottom: 0.4em; font-weight: 500;">
+            Precio total al cliente ($):
+          </label>
+          <input type="number" id="total-amount" placeholder=" ">
+
+          <button class="submit" id="total-amount-button">Guardar Cotización</button>
+        </div>
+
+
+      </div>
+
+
+      <!-- Barra Central de Resultados -->
+      <div class="output-container flex-space">
+        <div class="stat-box">
+          <p><i class="fa-solid fa-file-invoice-dollar"></i> PRECIO AL CLIENTE</p>
+          <span id="amount">$0.00</span>
+        </div>
+        <div class="stat-box">
+          <p><i class="fa-solid fa-arrow-trend-down"></i> COSTO TOTAL</p>
+          <span id="expenditure-value">$0.00</span>
+        </div>
+        <div class="stat-box">
+          <p><i class="fa-solid fa-sack-dollar"></i> GANANCIA NETA</p>
+          <span id="balance-amount">$0.00</span>
+        </div>
+      </div>
+
+      <!-- Lista Inferior: Desglose de Costos + Botón Exportar -->
+      <div class="list">
+        <div class="list-header">
+          <h3><i class="fa-solid fa-list-check"></i> DESGLOSE DE COSTOS</h3>
+          <button type="button" class="btn-export-csv" id="export-csv-btn" onclick="exportToCSV()">
+            <i class="fa-solid fa-file-csv"></i> Exportar Excel / CSV
+          </button>
+        </div>
+        <div class="list-container" id="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

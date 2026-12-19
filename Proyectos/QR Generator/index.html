@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="img/ACdeisng.png">
+  <title>04 QR Matrix Generator</title>
+</head>
+
+<body>
+
+  <!-- bloque principal y autónomo de la aplicación -->
+  <main class="qr-container">
+
+    <!-- Cabecera flexible adaptada -->
+    <header class="qr-header">
+      <h2 data-translate="appTitle">QR NODE GENERATOR</h2>
+
+      <!-- Bloque de idiomas integrado -->
+      <div class="language-provider">
+        <button type="button" class="lang-btn active" id="btn-es">ES</button>
+        <button type="button" class="lang-btn" id="btn-en">EN</button>
+      </div>
+    </header>
+
+    <!-- Formulario interactivo para los controles -->
+    <form class="qr-controls" onsubmit="return false;">
+
+      <!-- section: Agrupa las configuraciones de color y tamaño -->
+      <section class="settings-row">
+        <div class="color-picker-wrapper">
+          <input type="color" id="color-light" class="light" value="#ffffff" aria-label="Background Color">
+          <input type="color" id="color-dark" class="dark" value="#000000" aria-label="QR Code Color">
+        </div>
+
+        <select class="sizes" id="qr-size" aria-label="QR Code Resolution">
+          <option value="100">100x100</option>
+          <option value="200">200x200</option>
+          <option value="300">300x300</option>
+          <option selected value="400">400x400</option>
+          <option value="500">500x500</option>
+          <option value="600">600x600</option>
+          <option value="700">700x700</option>
+          <option value="800">800x800</option>
+          <option value="900">900x900</option>
+          <option value="1000">1000x1000</option>
+        </select>
+      </section>
+
+      <!-- Entrada de datos o URL -->
+      <section class="input-row">
+        <input type="text" class="qr-text" required aria-label="QR Content Text" id="qr-input">
+      </section>
+
+    </form>
+
+    <!-- Zona exclusiva del render del código QR -->
+    <section class="qr-display-area">
+      <div id="qr-code"></div>
+    </section>
+
+    <!-- Contenedor de acciones finales -->
+    <footer class="action-container">
+      <a href="#" class="download btn" download="QRCode" aria-label="Download QR Code" id="download-btn">
+        <span data-translate="btnDownload">Download</span>
+        <img src="img/download.svg" alt="" aria-hidden="true">
+      </a>
+      <button type="button" class="btn share-btn" aria-label="Share QR Code" id="share-btn">
+        <span data-translate="btnShare">Share</span>
+        <img src="img/share.svg" alt="" aria-hidden="true">
+      </button>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>

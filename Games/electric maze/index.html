@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <link rel="stylesheet" href="style.css">
+  <title>Electric Maze</title>
+</head>
+
+<body>
+
+  <h1>Electric Maze</h1>
+  <div class="game-container">
+    <!-- Marcadores superiores -->
+    <div class="hud">
+      <div id="levelBoard">NIVEL: 1</div>
+      <div id="scoreBoard">SCORE: 0</div>
+      <div id="timeBoard">TIEMPO: 60</div>
+    </div>
+
+    <!-- Contenedor del lienzo del juego -->
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas" width="128" height="128"></canvas>
+
+      <!-- Pantalla de Inicio (Start Screen) -->
+      <div id="screenStart" class="overlay-screen">
+        <h2 class="pixel-text">¡OPERANDO!</h2>
+        <p class="pixel-subtext">No toques las paredes o te electrocutarás</p>
+        <button id="btnStart" class="pixel-btn">INICIAR JUEGO</button>
+      </div>
+
+      <!-- Pantalla de Game Over (Game Over Screen) -->
+      <div id="screenGameOver" class="overlay-screen" style="display: none;">
+        <h2 class="pixel-text-red">¡GAME OVER!</h2>
+        <p class="pixel-subtext">Puntuación final: <span id="finalScore">0</span></p>
+        <button id="btnRestart" class="pixel-btn">INTENTAR DE NUEVO</button>
+      </div>
+
+    </div>
+
+    <!-- Aquí conectamos tu lógica de programación externa -->
+    <script src="script.js"></script>
+</body>
+
+</html>

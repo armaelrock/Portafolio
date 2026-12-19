@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
+  <link href="https://googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <title>Consola de Recetas Gamer</title>
+</head>
+
+<body>
+
+  <div class="container terminal-arcade">
+
+    <!-- CONTENEDOR LATERAL FIJO PARA LA FOTO -->
+    <div class="sidebar-imagen">
+      <div class="tab-lateral">imagen</div>
+      <img id="console-left-poster" src="" alt="Snack Poster" />
+    </div>
+
+    <!-- Encabezado Oficial -->
+    <div class="console-title">CONSOLA DE RECETAS / SNACKS GAMER</div>
+
+    <!-- Las 3 Pestañas de Navegación de la Receta -->
+    <div class="tab-menu">
+      <button class="tab-btn active" id="tab-info">📁 PORTADA</button>
+      <button class="tab-btn" id="tab-materiales">🛠️ MATERIALES</button>
+      <button class="tab-btn" id="tab-crafteo">📜 CRAFTEO</button>
+    </div>
+
+    <!-- Panel de Estado Retro -->
+    <div class="control-panel">
+      <div class="stats">
+        <h3 id="recipe-title-display">Poción de Maná</h3>
+        <p id="system-status">🤖 [SISTEMA]: Datos sincronizados al 100%</p>
+      </div>
+      <div class="buttons-sfx" style="display: flex; gap: 8px;">
+        <!-- Nuevo botón de Idioma integrado simétricamente -->
+        <button id="btn-lang" class="btn-sfx">🌐 ESP</button>
+        <button id="sfx-toggle" class="btn-sfx">🔊 SFX: ON</button>
+      </div>
+    </div>
+
+    <!-- Menú de Selección Rápida de Recetas -->
+    <div class="recipe-selector-bar">
+      <label id="lbl-select" for="recipe-select">SELECCIONAR ITEM: </label>
+      <select id="recipe-select">
+        <option value="1">Poción de Maná (Energy Blue)</option>
+        <option value="2">Kits de Vida de Dorilocos</option>
+        <option value="3">Dedos de Queso Flamin' Respawn</option>
+        <option value="4">Papas de Refuerzo de Escudo</option>
+        <option value="5">Onigiri (snack japonés)</option>
+      </select>
+    </div>
+
+    <!-- Pantalla de la Terminal -->
+    <div id="result"></div>
+
+  </div>
+
+
+  <audio id="sound-click" src="https://mixkit.co"></audio>
+  <audio id="sound-success" src="https://mixkit.co"></audio>
+
+
+  <script src="recetasGamerData.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Script de Registro para PWA en GitHub Pages -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .then(reg => console.log('Matriz PWA de Recetas Establecida:', reg.scope))
+          .catch(err => console.error('Fallo en la Red PWA de Recetas:', err));
+      });
+    }
+  </script>
+</body>
+
+</html>

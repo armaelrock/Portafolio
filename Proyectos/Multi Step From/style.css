@@ -1,0 +1,392 @@
+@import url('https://googleapis.com');
+
+:root {
+  --bg-color: #0b0d10;
+  --sub-alt-color: #11141a;
+  --text-color: #ffffff;
+  --sub-color: #555c6d;
+  --main-color: #ff9933;
+  --main-dark: #cc7a29;
+  --secondary-color: #22a8cd;
+  --border-pixel: #2d3545;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  border-radius: 0 !important;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+/* Contenedor adaptado a tus dimensiones exactas */
+.container {
+  width: 520px;
+  max-width: 100%;
+  height: 580px;
+  background-color: var(--sub-alt-color);
+  position: relative;
+  overflow: hidden;
+  border: 4px solid var(--border-pixel);
+  box-shadow:
+    inset 4px 4px 0px #1c202a,
+    inset -4px -4px 0px #090b0e,
+    10px 10px 0px rgba(0, 0, 0, 0.6);
+}
+
+/* PANEL DE CONTROL SUPERIOR (Traductor y Audio) */
+.sound-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 36px 0 36px;
+  background-color: var(--sub-alt-color);
+}
+
+.lang-toggle,
+.sfx-toggle {
+  border: 2px solid var(--main-color);
+  padding: 4px 10px;
+  color: var(--main-color);
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sfx-toggle {
+  border-color: var(--secondary-color);
+  color: var(--secondary-color);
+}
+
+.lang-toggle:hover {
+  background: rgba(255, 153, 51, 0.1);
+  box-shadow: 0 0 10px rgba(255, 153, 51, 0.3);
+}
+
+/* Barra de progreso arcade */
+.step-row {
+  width: 100%;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-color: #07080a;
+  border-bottom: 4px solid var(--border-pixel);
+}
+
+/* Textos de pasos */
+.step-col {
+  width: 33.33%;
+  text-align: center;
+  color: var(--sub-color);
+  position: relative;
+  font-size: 13px;
+  z-index: 2;
+  transition: color 0.1s steps(2);
+}
+
+.step-col small {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* El texto encima del bloque naranja se vuelve oscuro */
+.step-col.active {
+  color: #0b0d10 !important;
+  font-weight: bold;
+}
+
+#progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 33.33%;
+  background-color: var(--main-color);
+  box-shadow: inset 0 -4px 0px var(--main-dark);
+  transition: width 0.35s steps(6);
+}
+
+/* Formularios adaptados */
+.container form {
+  width: calc(100% - 72px);
+  position: absolute;
+  top: 140px;
+  left: 36px;
+  transition: left 0.35s steps(8), opacity 0.2s steps(2);
+}
+
+/* Títulos con sombra sólida retro */
+h3 {
+  text-align: left;
+  margin-bottom: 24px;
+  color: var(--main-color);
+  font-size: 18px;
+  line-height: 1.5;
+  text-shadow: 3px 3px 0px #000000;
+}
+
+h3::before {
+  content: "▶ ";
+  display: inline-block;
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Inputs oscuros integrados */
+form input {
+  width: 100%;
+  padding: 16px 14px;
+  margin: 12px 0;
+  border: 4px solid var(--border-pixel);
+  outline: none;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 14px;
+  caret-color: var(--main-color);
+  box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.5);
+}
+
+form input::placeholder {
+  color: var(--sub-color);
+  font-size: 13px;
+}
+
+form input:focus {
+  border-color: var(--main-color);
+  background-color: #11141a;
+  color: #ffffff;
+}
+
+/* Cajas de botones de acción */
+.btn-box {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+#form1 .btn-box {
+  justify-content: flex-end;
+}
+
+form button {
+  flex: 1;
+  height: 52px;
+  background-color: var(--main-color);
+  border: 4px solid var(--border-pixel);
+  outline: none;
+  color: #0b0d10;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    inset -3px -3px 0px var(--main-dark),
+    inset 3px 3px 0px #ffe066,
+    4px 4px 0px rgba(0, 0, 0, 0.4);
+}
+
+#form1 form button {
+  flex: 0 0 170px;
+}
+
+form button:hover {
+  background-color: #ffa84d;
+}
+
+form button:active {
+  transform: translate(3px, 3px);
+  box-shadow: inset 3px 3px 0px var(--main-dark);
+}
+
+/* Botón Back en color cian secundario */
+#back1,
+#back2 {
+  background-color: transparent;
+  color: var(--secondary-color);
+  border: 4px solid var(--secondary-color);
+  box-shadow:
+    inset -3px -3px 0px rgba(0, 0, 0, 0.2),
+    4px 4px 0px rgba(0, 0, 0, 0.4);
+}
+
+#back1:hover,
+#back2:hover {
+  background-color: rgba(34, 168, 205, 0.1);
+}
+
+#back1:active,
+#back2:active {
+  box-shadow: inset 3px 3px 0px var(--secondary-dark);
+}
+
+/* Lógica de traslación pixelada intacta */
+#form2,
+#form3 {
+  left: 560px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#form1 {
+  opacity: 1;
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+  margin: 12px 0;
+}
+
+.password-wrapper input {
+  margin: 0;
+  padding-right: 48px;
+}
+
+/* Botón del ojito pixelado */
+.toggle-pass {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--sub-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.toggle-pass:hover {
+  color: var(--main-color);
+  background: transparent !important;
+}
+
+.toggle-pass:active {
+  transform: translateY(-50%) !important;
+  box-shadow: none !important;
+}
+
+/* Pantalla de Éxito Consola Verde Neon */
+.success-screen {
+  width: calc(100% - 72px);
+  position: absolute;
+  top: 140px;
+  left: 600px;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  transition: left 0.35s steps(8), opacity 0.2s steps(2);
+}
+
+.success-screen.active {
+  left: 36px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.trophy-icon {
+  font-size: 32px;
+  color: #f4d03f;
+  text-shadow: 3px 3px 0px #000000;
+  margin-bottom: 12px;
+  animation: bouncePixel 0.8s steps(2) infinite;
+}
+
+@keyframes bouncePixel {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.success-screen h3 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.success-screen h3::before {
+  content: "";
+}
+
+.success-screen p {
+  font-size: 11px;
+  color: #8892b0;
+  margin-bottom: 18px;
+}
+
+.summary-box {
+  background-color: var(--bg-color);
+  border: 4px solid var(--border-pixel);
+  padding: 12px;
+  margin-bottom: 20px;
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #00ff66;
+  /* Texto verde terminal neón */
+  box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.5);
+}
+
+.summary-box span {
+  color: var(--main-color);
+}
+
+#resetAllBtn {
+  width: 100%;
+  height: 48px;
+  background-color: var(--main-color);
+  border: 4px solid var(--border-pixel);
+  color: #0b0d10;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow:
+    inset -3px -3px 0px var(--main-dark),
+    inset 3px 3px 0px #ffe066,
+    4px 4px 0px rgba(0, 0, 0, 0.4);
+}
+
+#resetAllBtn:active {
+  transform: translate(3px, 3px);
+  box-shadow: inset 3px 3px 0px var(--main-dark);
+}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Jurassic Park - System Security</title>
+<style>
+  body {
+    background-color: #666699;
+    background-image: url('fondo.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: "Charcoal", "Chicago", "Geneva", sans-serif;
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+
+  /* Ventana estilo mac os 9.2 */
+  .mac-window {
+    background-color: #dddddd;
+    border: 2px solid #000;
+    box-shadow: 2px 2px 0px #000, inset 1px 1px 0px #fff;
+    position: absolute;
+  }
+
+  .title-bar {
+    height: 20px;
+    background: repeating-linear-gradient(
+      to bottom,
+      #ffffff,
+      #ffffff 1px,
+      #888888 1px,
+      #888888 2px
+    );
+    border-bottom: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0 5px;
+    cursor: grab;
+  }
+
+  .title-bar:active {
+    cursor: grabbing;
+  }
+
+  .title-text {
+    background-color: #dddddd;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: bold;
+    pointer-events: none;
+  }
+
+  .close-box {
+    position: absolute;
+    left: 6px;
+    width: 11px;
+    height: 11px;
+    background-color: #dddddd;
+    border: 1px solid #000;
+    box-shadow: inset 1px 1px 0 #fff;
+    cursor: pointer;
+  }
+
+  /* Ventana de Terminal */
+  #terminal-win {
+    width: 550px;
+    height: 360px;
+    top: 60px;
+    left: 60px;
+    z-index: 10;
+  }
+
+  .terminal-body {
+    background-color: #000;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    height: calc(100% - 21px);
+    padding: 10px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    font-size: 14px;
+  }
+
+  input {
+    background: transparent;
+    border: none;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    outline: none;
+    width: 70%;
+  }
+
+  /* Ventana emergente de Nedry */
+  #nedry-win {
+    width: 360px;
+    top: 130px;
+    left: 420px;
+    display: none;
+    z-index: 20;
+  }
+
+  .nedry-body {
+    padding: 10px;
+    text-align: center;
+  }
+
+  .video-frame {
+    border: 2px inset #888;
+    background: #000;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .nedry-msg {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Ventana de consola -->
+  <div class="mac-window" id="terminal-win">
+    <div class="title-bar" id="terminal-header">
+      <div class="close-box" onclick="activarNedry()"></div>
+      <span class="title-text">Jurassic Park System - Console</span>
+    </div>
+    <div class="terminal-body" id="console-output" onclick="document.getElementById('cmd').focus()">
+      <div>Jurassic Park, System Security Interface</div>
+      <div>Version 4.0.5, Alpha E</div>
+      <div>Ready...</div>
+      <br>
+      <div id="history"></div>
+      <div>&gt; <input type="text" id="cmd" autofocus autocomplete="off"></div>
+    </div>
+  </div>
+
+  <!-- Ventana de alerta de Nedry -->
+  <div class="mac-window" id="nedry-win">
+    <div class="title-bar" id="nedry-header">
+      <div class="close-box" onclick="activarNedry()"></div>
+      <span class="title-text">¡Alerta de Seguridad!</span>
+    </div>
+    <div class="nedry-body">
+      <video id="nedry-video" class="video-frame" src="nedry.mp4" loop playsinline></video>
+      <div class="nedry-msg">¡AH, AH, AH! ¡NO DIJISTE LA PALABRA MÁGICA!</div>
+    </div>
+  </div>
+
+<script>
+  const input = document.getElementById('cmd');
+  const history = document.getElementById('history');
+  const nedryWin = document.getElementById('nedry-win');
+  const terminalWin = document.getElementById('terminal-win');
+  const nedryVideo = document.getElementById('nedry-video');
+  let bloqueado = false;
+  let maxZ = 30;
+
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const comando = input.value.trim();
+      input.value = '';
+
+      if (comando.toLowerCase() === 'please') {
+        desbloquearSistema();
+        return;
+      }
+
+      history.innerHTML += `<div>&gt; ${comando}</div>`;
+      history.innerHTML += `<div style="color: #ff4444;">access: PERMISSION DENIED.</div>`;
+      activarNedry();
+    }
+  });
+
+  function activarNedry() {
+    nedryWin.style.display = 'block';
+    nedryWin.style.zIndex = ++maxZ;
+    nedryVideo.play().catch(err => console.log("Error al reproducir:", err));
+
+    if (!bloqueado) {
+      bloqueado = true;
+      setInterval(() => {
+        if (bloqueado) {
+          history.innerHTML += `<div style="color: #ff4444;">¡AH, AH, AH! ¡NO DIJISTE LA PALABRA MÁGICA!</div>`;
+          const consoleBody = document.getElementById('console-output');
+          consoleBody.scrollTop = consoleBody.scrollHeight;
+        }
+      }, 400);
+    }
+  }
+
+  function desbloquearSistema() {
+    bloqueado = false;
+    nedryWin.style.display = 'none';
+    nedryVideo.pause();
+    nedryVideo.currentTime = 0;
+    history.innerHTML += `<div style="color: #00ffff;">ACCESO CONCEDIDO. Bienvenido al sistema.</div>`;
+  }
+
+  function hacerArrastrable(ventana, barra) {
+    let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+
+    ventana.addEventListener('mousedown', () => {
+      ventana.style.zIndex = ++maxZ;
+    });
+
+    barra.onmousedown = function(e) {
+      if (e.target.classList.contains('close-box')) return;
+      e.preventDefault();
+      pos3 = e.clientX;
+      pos4 = e.clientY;
+      document.onmouseup = cerrarArrastre;
+      document.onmousemove = moverVentana;
+    };
+
+    function moverVentana(e) {
+      e.preventDefault();
+      pos1 = pos3 - e.clientX;
+      pos2 = pos4 - e.clientY;
+      pos3 = e.clientX;
+      pos4 = e.clientY;
+      ventana.style.top = (ventana.offsetTop - pos2) + "px";
+      ventana.style.left = (ventana.offsetLeft - pos1) + "px";
+    }
+
+    function cerrarArrastre() {
+      document.onmouseup = null;
+      document.onmousemove = null;
+    }
+  }
+
+  hacerArrastrable(terminalWin, document.getElementById('terminal-header'));
+  hacerArrastrable(nedryWin, document.getElementById('nedry-header'));
+</script>
+
+</body>
+</html>

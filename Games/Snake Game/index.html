@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="icon" href="img/ACdeisng.ico">
+  <link rel="stylesheet" href="style.css">
+  <title>Snake Game</title>
+</head>
+
+<body>
+
+  <h1 class="game-title">SNAKE GAME</h1>
+
+  <div class="wrapper">
+    <div class="game-details">
+      <span class="score">Score: 0</span>
+      <span class="high-score">High Score: 0</span>
+    </div>
+
+    <div class="play-board"></div>
+
+    <!-- Controles visibles en cualquier pantalla -->
+    <div class="controls">
+      <i data-key="ArrowLeft" class="material-symbols-outlined">west</i>
+      <i data-key="ArrowUp" class="material-symbols-outlined">north</i>
+      <i data-key="ArrowRight" class="material-symbols-outlined">east</i>
+      <i data-key="ArrowDown" class="material-symbols-outlined">south</i>
+    </div>
+  </div>
+
+  <!-- Ventana modal estilo XO Game -->
+  <div class="game-over-modal" id="gameOverModal">
+    <div class="modal-box">
+      <h2>GAME OVER</h2>
+      <p id="finalScoreText">Final Score: 0</p>
+      <button id="restartBtn" class="restart-btn">
+        <span class="material-symbols-outlined">refresh</span> REINICIAR
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

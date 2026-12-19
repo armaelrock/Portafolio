@@ -1,0 +1,189 @@
+
+@import url('https://googleapis.com');
+
+:root {
+  --bg-dark: #0a0a0f;
+  --panel-bg: #12121c;
+  --neon-cyan: #00f0ff;
+  --neon-pink: #ff007f;
+  --neon-yellow: #fcee0a;
+  --text-main: #e0e0ed;
+  --border-glow: rgba(0, 240, 255, 0.3);
+  --font-cyber: 'Orbitron', 'Poppins', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #0a0a12; 
+  color: #00f0ff; 
+  font-family: 'Rajdhani', sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  overflow-x: hidden;
+
+  /* Flexbox Centrado */
+  display: flex;
+  flex-direction: column; 
+  align-items: center;    
+  justify-content: center; 
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 40px #00f0ff;
+  margin-bottom: 30px;
+}
+
+/* 2. Tablero de Juego (Grid Neon) */
+.container {
+  margin: 10px auto;
+  background: rgba(16, 16, 30, 0.8);
+  padding: 20px;
+  border-radius: 4px;
+  border: 2px solid #00f0ff;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), inset 0 0 20px rgba(0, 240, 255, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+.block {
+  display: flex;
+}
+
+/* Casillas individuales (Limpiado y unificado a 150px) */
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  width: 150px;  
+  height: 150px; 
+  box-sizing: border-box;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.01);
+  transition: all 0.2s ease;
+  position: relative; 
+}
+
+/* Hover futurista */
+.box:hover {
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.3);
+}
+
+/* Letras X y O más grandes */
+.box span {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 5.5rem; 
+  font-weight: 700;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: cyberPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important; 
+  top: 0;
+  left: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Colores Neón según el Jugador */
+.box[data-player="x"] span, .box span[data-player="x"] {
+  color: #ff0055; /* Rosa/Rojo Neón Cyberpunk */
+  text-shadow: 0 0 8px #ff0055, 0 0 20px #ff0055;
+}
+
+.box[data-player="o"] span, .box span[data-player="o"] {
+  color: #00ff66; /* Verde Matrix/Neón */
+  text-shadow: 0 0 8px #00ff66, 0 0 20px #00ff66;
+}
+
+/* Quitar bordes exteriores */
+.top    { border-top: none; }
+.bottom { border-bottom: none; }
+.left   { border-left: none; }
+.right  { border-right: none; }
+
+/* Casillas ganadoras resaltadas */
+.activeBox {
+  background: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: inset 0 0 20px rgba(255, 255, 0, 0.4);
+  border: 1px solid #ffff00 !important;
+}
+
+/* 3. Interfaz de Alerta (Game Over) */
+.alert {
+  background: #0d0d1a;
+  border: 3px solid #ff0055;
+  position: fixed;
+  z-index: 100;
+  border-radius: 0px; 
+  box-shadow: 0 0 40px rgba(255, 0, 85, 0.6);
+  box-sizing: border-box;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  color: #fff;
+  letter-spacing: 2px;
+  animation: glitchIn 0.3s ease forwards;
+}
+
+/* Botón de reinicio */
+.alert button, button {
+  background: #ff0055;
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  margin-top: 15px;
+  box-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+  transition: all 0.2s ease;
+}
+
+.alert button:hover, button:hover {
+  background: #00f0ff;
+  color: #000;
+  box-shadow: 0 0 15px #00f0ff;
+}
+
+/* 4. Animaciones */
+@keyframes cyberPop {
+  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes glitchIn {
+  0% { transform: scale(0.8) skewX(-10deg); opacity: 0; }
+  50% { transform: scale(1.05) skewX(5deg); opacity: 0.8; }
+  100% { transform: scale(1) skewX(0deg); opacity: 1; }
+}

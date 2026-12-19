@@ -1,0 +1,368 @@
+:root {
+  --primary-color: #ff9933;
+  --accent-yellow: #f1c40f;
+  --bg-color: #0b0d10;
+  --card-bg: #11141a;
+  --border-color: #32363e;
+  --text-main: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Fira Code', 'Courier New', Courier, monospace;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 32px 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 15px;
+  margin: 0;
+}
+
+.contenedor {
+  background: var(--card-bg);
+  border-radius: 6px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  width: 100%;
+  max-width: 520px;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+/* Pestañas superiores estilo Step 1 / Step 2 / Step 3 */
+.pestanas {
+  display: flex;
+  background-color: #1c1e22;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.pestana {
+  flex: 1;
+  padding: 16px 10px;
+  background: transparent;
+  border: none;
+  color: #718096;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pestana:hover {
+  color: #e2e8f0;
+}
+
+.pestana.activa {
+  background-color: var(--accent-yellow);
+  color: #181a1f;
+}
+
+/* Asegura el padding interno de la consola para que no se vea chaparra */
+.cuerpo-app {
+  padding: 35px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Encabezado flex que separa el título amarillo "Mis Tareas" de los botones */
+.encabezado-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.titulo-app {
+  color: var(--accent-yellow) !important;
+  text-align: center;
+  padding: 15px 0;
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+
+/* Estilo del título secundario restaurado */
+.titulo-seccion {
+  color: var(--accent-yellow);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+/* Contenedor de botones en fila perfecta */
+.controles-panel {
+  display: flex;
+  gap: 8px;
+}
+
+/* Botón mini unificado para que compartan la misma estética pixel */
+.btn-mini {
+  background: #2c3037;
+  color: #a0aec0;
+  border: 1px solid #3f444e;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-mini:hover {
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+.btn-mini.activo {
+  background: rgba(241, 196, 15, 0.15);
+  color: var(--accent-yellow);
+  border-color: var(--accent-yellow);
+}
+
+
+.subtitulo {
+  color: #8b949e;
+  font-size: 12px;
+  margin: 0 0 8px 0;
+}
+
+.barra-progreso-fondo {
+  background-color: #181a1f;
+  height: 6px;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.barra-progreso-relleno {
+  background-color: var(--accent-yellow);
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.entrada-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.fila-opciones {
+  display: flex;
+  gap: 12px;
+}
+
+.campo-caja {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.etiqueta-campo {
+  font-size: 11px;
+  color: #8b949e;
+  margin-bottom: 6px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  background-color: #2b2f36;
+  border: 1px solid #3d424c;
+  border-radius: 4px;
+  color: var(--text-main);
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+
+input::placeholder {
+  color: #6c757d;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-yellow);
+}
+
+input[type="datetime-local"] {
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+select {
+  cursor: pointer;
+}
+
+/* Botón principal idéntico al "Next" de tu formulario */
+button#btn-agregar {
+  padding: 14px;
+  background-color: var(--accent-yellow);
+  color: #181a1f;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 4px;
+  box-shadow: 0 4px 0 #b7950b;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+button#btn-agregar:hover {
+  background-color: #f4d03f;
+}
+
+button#btn-agregar:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b7950b;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #2b2f36;
+  border-radius: 4px;
+  border: 1px solid #3d424c;
+  border-left: 4px solid var(--accent-yellow);
+  gap: 10px;
+  transition: all 0.2s;
+}
+
+li:hover {
+  border-color: #555c69;
+}
+
+li.prioridad-alta {
+  border-left-color: #e74c3c;
+}
+
+li.prioridad-media {
+  border-left-color: var(--accent-yellow);
+}
+
+li.prioridad-baja {
+  border-left-color: #2ecc71;
+}
+
+li.completada {
+  opacity: 0.5;
+  background: #1e2126;
+}
+
+li.completada .texto-tarea {
+  text-decoration: line-through;
+  color: #718096;
+}
+
+.info-tarea {
+  flex: 1;
+  cursor: pointer;
+}
+
+.texto-tarea {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.fecha-etiqueta {
+  display: inline-block;
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 5px;
+}
+
+.vencida {
+  color: #ff6b6b;
+  font-weight: 700;
+}
+
+.proxima {
+  color: var(--accent-yellow);
+  font-weight: 700;
+}
+
+.acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-posponer,
+.btn-eliminar {
+  background-color: #1c1e22;
+  color: #cbd5e0;
+  border: 1px solid #3d424c;
+  padding: 6px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+
+.btn-posponer:hover {
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+.btn-eliminar:hover {
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+.estado-vacio {
+  text-align: center;
+  padding: 25px 10px;
+  color: #6c757d;
+  font-size: 12px;
+  border: 1px dashed #3d424c;
+  border-radius: 4px;
+}
+
+.titulo-app {
+  text-align: center;
+  padding: 15px 0;
+  margin: 0;
+}
+
+ul#lista-tareas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;     
+  flex: 1;
+}

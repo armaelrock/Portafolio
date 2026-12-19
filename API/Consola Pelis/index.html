@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Mantiene la base de estilos Tailwind nativa de tu proyecto original -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="cartelera.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+
+  <title>CONSOLA DE CARTELERA</title>
+</head>
+
+<body class="bg-[#0f1115] text-[#ecf0f1] font-mono min-h-screen p-4 flex justify-center items-center">
+
+  <!-- CONTENEDOR DE LA CONSOLA GAMER -->
+  <div class="consola-container max-w-6xl w-full bg-[#191c21] border-2 border-[#2f363d] rounded-lg p-6 shadow-2xl">
+
+    <!-- Encabezado Gamer -->
+    <header class="consola-header border-b-2 border-[#2f363d] pb-4 mb-6 text-center">
+      <h1 class="text-[#f39c12] text-xl tracking-widest font-bold uppercase">CONSOLA INFO PELIS / SELECCIÓN DE MISIÓN
+      </h1>
+      <p class="text-[#58a6ff] text-xs mt-1">[SISTEMA]: Inicializando catálogo multimedia en español nativo...</p>
+    </header>
+
+    <!-- PANTALLA DE SELECCIÓN -->
+    <main class="consola-pantalla bg-[rgba(0,0,0,0.15)] border border-[#2f363d] rounded p-4">
+      <div class="text-[#f39c12] text-sm font-bold mb-4 uppercase tracking-wider">🔶 misiones actuales (now playing):
+      </div>
+
+      <!-- EL CONTENEDOR EXACTO QUE TU MOVIE.JS BUSCA -->
+      <div class="cards-container grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        <!-- Tu movie.js creará las celdas dinámicamente aquí adentro -->
+      </div>
+
+      <!-- CONTROLADOR DE CARGA INFINITA -->
+      <div class="flex justify-center items-center mt-8 pt-4 border-t border-[#2f363d]">
+        <button id="loadMoreBtn"
+          class="bg-transparent border-2 border-[#f39c12] text-[#f39c12] hover:bg-[#f39c12] hover:text-[#191c21] font-bold text-xs uppercase tracking-wider px-6 py-3 rounded transition-all duration-300 transform hover:scale-105">
+          🔄 Cargar más items
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Enlace modular exacto a la carpeta del tutorial -->
+  <script type="module" src="./src/movie.js"></script>
+</body>
+
+</html>

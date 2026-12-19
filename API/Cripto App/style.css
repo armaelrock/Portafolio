@@ -1,0 +1,253 @@
+@import url('https://googleapis.com');
+
+:root {
+  --neon-cyan: #00f0ff;
+  --neon-blue: #1e40af;
+  --trading-orange: #ff9f43;
+  --trading-green: #10b981;
+  --trading-red: #ef4444;
+  --glass-bg: rgba(10, 16, 30, 0.75);
+  --border-fine: rgba(0, 240, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #060913;
+  background-image: url('img/fondo graf.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('img/fondo graf.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(4px);
+  transform: scale(1.05);
+  z-index: -1;
+}
+
+/* 2. Terminal de Trading a Dos Columnas */
+.container {
+  width: 95vw;
+  max-width: 1000px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--border-fine);
+  border-radius: 12px;
+  padding: 35px 30px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 240, 255, 0.1);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 35px;
+  align-items: start;
+}
+
+/* Encabezado superior que abarca ambas columnas */
+.header-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+  padding-bottom: 14px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+/* Selector de Banderas USA / MEX */
+.lang-currency-switch {
+  display: flex;
+  gap: 8px;
+}
+
+.flag-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #94a3b8;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.flag-btn img {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.flag-btn:hover {
+  border-color: rgba(0, 240, 255, 0.4);
+  color: #ffffff;
+}
+
+.flag-btn.active {
+  background: rgba(0, 240, 255, 0.12);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+}
+
+#crypto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 3. Tarjetas de Criptomonedas Estilo Terminal */
+.coin {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 70px;
+  border-radius: 6px;
+  font-family: 'Mukta', sans-serif;
+  padding: 0 18px;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.coin:active {
+  transform: scale(0.98);
+}
+
+.coin:hover {
+  background: rgba(0, 240, 255, 0.05);
+  border-color: rgba(0, 240, 255, 0.2);
+  transform: translateX(4px);
+}
+
+.coin .coin-logo {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 14px;
+}
+
+.coin .coin-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.coin .coin-name h3 {
+  color: #ffffff;
+  font-size: 19px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.coin .coin-name span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+.coin .coin-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  margin-left: auto;
+  text-align: right;
+}
+
+.coin .coin-price .price {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.coin .coin-price .change {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.coin.rising {
+  border-left: 3px solid var(--trading-green);
+}
+
+.coin.rising .coin-price .price,
+.coin.rising .coin-price .change {
+  color: var(--trading-green);
+}
+
+.coin.falling {
+  border-left: 3px solid var(--trading-red);
+}
+
+.coin.falling .coin-price .price,
+.coin.falling .coin-price .change {
+  color: var(--trading-red);
+}
+
+/* 4. Contenedor de la Gráfica de Líneas */
+.chart-wrapper {
+  background: rgba(5, 9, 20, 0.5);
+  border: 1px solid rgba(0, 240, 255, 0.05);
+  border-radius: 8px;
+  padding: 24px;
+  width: 100%;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media screen and (max-width: 868px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 25px 15px;
+  }
+
+  .chart-wrapper {
+    height: 300px;
+  }
+}

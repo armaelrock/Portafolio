@@ -1,0 +1,17 @@
+{
+  "short_name": "GamerRecipes",
+  "name": "Consola de Recetas y Snacks Gamer",
+  "description": "Terminal arcade bilingüe automática con recetas para gamers y sonido retro.",
+  "icons": [
+    {
+      "src": "img/ACdeisng.ico",
+      "sizes": "32x32 48x48 64x64 128x128 256x256",
+      "type": "image/x-icon"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#0d0d11",
+  "theme_color": "#e5a968",
+  "display": "standalone",
+  "orientation": "portrait-primary"
+}

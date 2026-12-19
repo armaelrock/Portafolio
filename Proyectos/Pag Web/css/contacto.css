@@ -1,0 +1,507 @@
+/* ==========================================================================
+   💻 ACdesign.com - ESTILOS EXCLUSIVOS PARA EL INDEX.HTML
+   ========================================================================== */
+
+/* 🎨 1. VARIABLES DE TEMA (Control Centralizado) */
+:root {
+  --bg-principal: #09090b;
+  --bg-tarjetas: #18181b;
+  --borde-color: #27272a;
+  --texto-principal: #fafafa;
+  --texto-secundario: #a1a1aa;
+  --sombra: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  --bg-principal: #f4f4f5;
+  --bg-tarjetas: #ffffff;
+  --borde-color: #d4d4d8;
+  /* Gris perfecto para que los contornos se noten */
+  --texto-principal: #09090b;
+  --texto-secundario: #4b5563;
+  /* Gris oscuro ultra legible */
+  --sombra: rgba(0, 0, 0, 0.05);
+}
+
+/* 🧬 2. RESET Y ESTILOS GLOBALES DE LA PÁGINA */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
+  /* 🎯 Evita el salto horizontal al cambiar de página */
+}
+
+body {
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 📐 3. DISEÑO ESTRUCTURAL (LAYOUT) */
+.max-w-6xl {
+  max-width: 72rem;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.top-4 {
+  top: 1rem;
+}
+
+.inset-x-0 {
+  left: 0;
+  right: 0;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+/* 🧭 4. BARRA DE NAVEGACIÓN (NAVBAR) */
+nav {
+  background-color: var(--bg-tarjetas);
+  border: 1px solid var(--borde-color);
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 20px 25px -5px var(--sombra);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.text-transparent {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient-brand {
+  background-image: linear-gradient(to right, #818cf8, #c084fc, #f472b6);
+}
+
+.hidden {
+  display: none;
+}
+
+.gap-8 {
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .hidden {
+    display: flex;
+  }
+}
+
+/* Enlaces del centro con ancho fijo antisaltos */
+nav a {
+  color: var(--texto-secundario);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--texto-principal);
+}
+
+/* Botón de cambio de tema e iconos */
+.theme-btn {
+  background: transparent;
+  border: none;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.theme-btn:hover {
+  color: #c084fc;
+}
+
+[data-theme="light"] .theme-btn,
+[data-theme="light"] #themeBtn svg {
+  color: #09090b;
+  stroke: #09090b;
+}
+
+.bg-zinc-50 {
+  background-color: var(--texto-principal);
+  color: var(--bg-principal) !important;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  display: inline-block;
+}
+
+/* 🍔 Menú hamburguesa móvil */
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: var(--bg-tarjetas);
+  border: 1px solid var(--borde-color);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  color: var(--texto-principal);
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* 🍱 5. SISTEMA BENTO GRID PREMIUM */
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .lg\:col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+
+  .lg\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .lg\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .lg\:col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .lg\:row-span-2 {
+    grid-row: span 2 / span 2;
+  }
+
+  .lg\:row-span-3 {
+    grid-row: span 3 / span 3;
+  }
+}
+
+.bento-card {
+  background-color: var(--bg-tarjetas);
+  border: 1px solid var(--borde-color);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px var(--sombra);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, background-color 0.3s;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  border-color: #3f3f46;
+}
+
+[data-theme="light"] .bento-card:hover {
+  border-color: #a1a1aa;
+}
+
+/* ==========================================================================
+   🚀 6. SECCIÓN EXCLUSIVA DE SOLUCIONES / SERVICIOS
+   ========================================================================== */
+
+/* Cabecera de la página */
+.header-soluciones {
+  text-align: center;
+  padding: 8rem 1rem 4rem 1rem;
+  max-width: 4xl;
+  margin: 0 auto;
+}
+
+.header-soluciones h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  margin-bottom: 1rem;
+}
+
+/* Badge o etiqueta premium para los servicios */
+.service-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #c084fc;
+  background-color: rgba(192, 132, 252, 0.1);
+  padding: 0.35rem 0.85rem;
+  border-radius: 2rem;
+  width: fit-content;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+/* Iconos ilustrativos dentro de las tarjetas bento */
+.service-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #818cf8;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+/* 🔗 Estilos adaptativos para los enlaces del footer */
+.footer-link {
+  color: var(--texto-secundario) !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+
+.footer-link:hover {
+  color: var(--texto-principal) !important;
+}
+
+/* Cierre de seguridad para evitar errores fantasmas */
+footer div[style*="position: absolute"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* 1. Corrección total para el Logo con Degradado */
+.bg-gradient-brand {
+  background-image: linear-gradient(to right, #818cf8, #c084fc, #f472b6) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* Corrección de color para los textos internos en modo claro */
+[data-theme="light"] main h1,
+[data-theme="light"] main h2,
+[data-theme="light"] main p,
+[data-theme="light"] main span {
+  color: #fafafa !important;
+  -webkit-text-fill-color: #fafafa !important;
+}
+
+
+
+/* Corrección de color para los textos internos de la sección héroe/bento en modo claro */
+[data-theme="light"] main h1,
+[data-theme="light"] main h2,
+[data-theme="light"] main p,
+[data-theme="light"] main span {
+  /* Si la tarjeta se queda negra, el texto DEBE ser claro */
+  color: #fafafa !important;
+  -webkit-text-fill-color: #fafafa !important;
+}
+
+/* Iconos de redes sociales en modo claro */
+[data-theme="light"] main svg,
+[data-theme="light"] main a svg {
+  color: #818cf8 !important;
+  fill: #818cf8 !important;
+}
+
+/* Fuerza el color blanco en el título del ecosistema digital al cambiar de tema */
+[data-theme="light"] main h2[style*="font-size: 2.5rem"],
+[data-theme="light"] main h2 {
+  color: #fafafa !important;
+  -webkit-text-fill-color: #fafafa !important;
+}
+
+/* Cuando pasas el cursor por la sección, los tres dispositivos escalan juntos */
+.dispositivos-group:hover img {
+  transform: scale(1.05);
+  /* Controla qué tanto crecen (5% más grandes) */
+}
+
+/* Opcional: Si quieres que el dispositivo al que apuntas directo resalte un poquitín más que los otros */
+.dispositivos-group img:hover {
+  transform: scale(1.08) translateY(-5px);
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+}
+
+
+/* ==========================================================================
+   📬 8. ESTILOS EXCLUSIVOS PARA EL FORMULARIO DE CONTACTO
+   ========================================================================== */
+
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Campos de entrada oscuros por defecto */
+.form-input {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid var(--borde-color) !important;
+  border-radius: 0.75rem !important;
+  padding: 0.85rem 1rem !important;
+  color: var(--texto-principal) !important;
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Efecto Focus: Al hacer clic, el contorno brilla en lila/azul */
+.form-input:focus {
+  border-color: #818cf8 !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15) !important;
+}
+
+/* Adaptación del input para el Modo Claro */
+[data-theme="light"] .form-input {
+  background-color: #ffffff !important;
+  border: 2px solid #353636 !important;
+  /* 🎯 Pasamos a 2px con el gris definido */
+  color: #09090b !important;
+}
+
+/* Aseguramos que al hacer clic (focus) mantenga el grosor pero cambie al color lila premium */
+[data-theme="light"] .form-input:focus {
+  background-color: #ffffff !important;
+  border: 2px solid #353636 !important; /* Mantiene los 2px en el enfoque */
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15) !important;
+}
+
+/* Efecto en el botón de enviar */
+form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px var(--sombra);
+}
+
+form button:active {
+  transform: translateY(0);
+}
+
+/* Fuerza a que el body cambie de fondo en CUALQUIER página al activar el modo claro */
+[data-theme="light"] body,
+[data-theme="light"] {
+  background-color: #f4f4f5 !important;
+  color: #09090b !important;
+}
+
+/* Si quieres que la tarjeta izquierda de "Prefieres algo más directo" también cambie a blanco en modo claro */
+[data-theme="light"] main .bento-card {
+  background: #ffffff !important;
+  border-color: #d4d4d8 !important;
+}
+
+/* Asegura que los textos informativos de contacto se vuelvan oscuros en modo claro */
+[data-theme="light"] main h1,
+[data-theme="light"] main h3,
+[data-theme="light"] main p,
+[data-theme="light"] main label,
+[data-theme="light"] main span:not([style*="color: #c084fc"]) {
+  color: #09090b !important;
+  -webkit-text-fill-color: #09090b !important;
+}
+
+/* 🛠️ CONTORNOS Y AJUSTES PREMIUM PARA CONTACTO */
+
+/* Modificamos los enlaces y badges en modo oscuro (por defecto) */
+.contact-badge {
+  color: #c084fc !important;
+}
+
+.contact-link {
+  color: #ffffff !important;
+}
+
+/* 🌟 MÁGICA ADAPTACIÓN PARA MODO CLARO */
+[data-theme="light"] main .bento-card {
+  background: #ffffff !important;
+  border: 2px solid #0e0e0e !important;
+  /* 🎯 Aquí tienes el contorno fino idéntico a soluciones */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Rescatamos el subtítulo de arriba */
+[data-theme="light"] .contact-badge {
+  color: #6366f1 !important;
+  /* Un tono índigo con excelente contraste */
+  -webkit-text-fill-color: #6366f1 !important;
+}
+
+/* Rescatamos el correo electrónico */
+[data-theme="light"] .contact-link {
+  color: #09090b !important;
+  -webkit-text-fill-color: #09090b !important;
+}
+
+[data-theme="light"] .contact-link:hover {
+  color: #6366f1 !important;
+}
+
+/* ==========================================================================
+   🚀 ACdesign.com - LIBERACIÓN DEL NAVBAR DISRUPTIVO EN EL INDEX
+   ========================================================================== */
+
+/* Forzar que el nav mantenga fondo oscuro y borde estricto en cualquier tema */
+html body header nav {
+  background-color: #18181b !important;
+  border-color: #27272a !important;
+}
+
+/* Forzar el gradiente premium del logo */
+.bg-gradient-brand {
+  background-image: linear-gradient(to right, #818cf8, #c084fc, #f472b6) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  display: inline-block;
+}
+
+/* Mantener iconos y textos del menú en blanco puro en ambos modos */
+header nav a, 
+header nav span,
+header nav .theme-btn {
+  color: #ffffff !important;
+}
+
+header nav a svg,
+header nav .theme-btn svg,
+header nav #themeIcon path {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Corregir el hover de los enlaces para que brillen aún más */
+header nav a:hover {
+  opacity: 0.8;
+}

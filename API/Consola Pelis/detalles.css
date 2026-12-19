@@ -1,0 +1,167 @@
+@import url('https://googleapis.com');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+
+:root {
+  --bg-dark: #0f1115;
+  --panel-bg: #191c21;
+  --accent-orange: #f39c12;
+  --text-muted: #8b949e;
+  --text-light: #ecf0f1;
+  --border-color: #2f363d;
+}
+
+body {
+  background-color: #0d0d11;
+  background-image: linear-gradient(rgba(18, 18, 24, 0.9) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(18, 18, 24, 0.9) 2px, transparent 2px);
+  background-size: 20px 20px;
+  color: #f5f5f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Contenedor que alinea la portada izquierda y el panel derecho */
+.app-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  width: 95%;
+  min-height: 400px !important;
+  max-width: 990px;
+  margin: 40px auto;
+}
+
+/* Marco de la Portada Izquierda (Fijo a 200px) */
+.poster-flotante-box {
+  flex: 0 0 274px;
+  background-color: var(--panel-bg);
+  border: 2px solid var(--border-color);
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.marco-poster {
+  width: 100%;
+  border: 1px solid rgba(243, 156, 18, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.marco-poster img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.marco-poster:hover img {
+  transform: scale(1.06);
+}
+
+/* Panel de la Consola de Detalles (Derecho) */
+.consola-container {
+  background-color: var(--panel-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  padding: 24px;
+  min-height: 520px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.info-content {
+  flex-grow: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 250px !important;
+}
+
+/* Mecanismo de Visor: Oculta inactivos y muestra el seleccionado */
+.tab-content-panel {
+  display: none !important;
+}
+
+.tab-content-panel.active {
+  display: block !important;
+  flex-direction: column !important;
+}
+
+/* Barra de Pestañas Gamer alineadas con Tailwind */
+.consola-tabs {
+  display: flex !important;
+  gap: 10px !important;
+  margin-bottom: 20px !important;
+  width: 100% !important;
+}
+
+.tab-btn {
+  background-color: #23282f !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-muted) !important;
+  padding: 12px 15px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  border-radius: 4px !important;
+  text-transform: uppercase !important;
+  transition: all 0.2s ease !important;
+}
+
+.tab-btn:hover:not(.active) {
+  border-color: var(--accent-orange) !important;
+  color: var(--accent-orange) !important;
+  background-color: rgba(243, 156, 18, 0.05) !important;
+}
+
+.tab-btn.active {
+  background-color: var(--accent-orange) !important;
+  color: #0f1115 !important;
+  border-color: var(--accent-orange) !important;
+  box-shadow: 0 0 12px rgba(243, 156, 18, 0.4) !important;
+}
+
+/* Bordes decorativos para el Lore */
+.borde-decorativo {
+  border-left: 4px solid var(--accent-orange) !important;
+  background: rgba(243, 156, 18, 0.02) !important;
+  flex-grow: 1 !important;
+  /* Obliga a la caja del texto a estirarse hasta el fondo */
+  padding: 15px !important;
+}
+
+/* Ajuste del Trailer de YouTube */
+#videoContainer iframe {
+  border: 1px solid rgba(243, 156, 18, 0.2) !important;
+  border-radius: 4px;
+}
+
+/* Modal de Pantalla Completa */
+.modal-cyber {
+  background-color: rgba(15, 17, 21, 0.92) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+  .app-wrapper {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .poster-flotante-box {
+    width: 100% !important;
+    max-width: 200px;
+  }
+}

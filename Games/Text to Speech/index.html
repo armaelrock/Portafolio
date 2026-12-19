@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <title>Consola Texto a Voz</title>
+</head>
+
+<body>
+
+  <div class="wrapper">
+    <header>
+      <span id="appTitle">Consola Texto a Voz</span>
+      <button type="button" id="sfxBtn" class="sfx-toggle active">🔊 SFX: ON</button>
+    </header>
+
+    <form action="">
+      <div class="row">
+        <label id="textLabel">Escribe el texto</label>
+        <textarea placeholder="Escribe algo para reproducir..."></textarea>
+      </div>
+
+      <div class="grid-row">
+        <div class="row">
+          <label id="langLabel">Idioma</label>
+          <div class="outer">
+            <select id="langSelect">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <label id="voiceLabel">Selecciona una voz</label>
+          <div class="outer">
+            <select id="voiceSelect"></select>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" id="speechBtn">Convertir a Voz</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

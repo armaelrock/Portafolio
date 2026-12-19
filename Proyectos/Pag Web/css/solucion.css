@@ -1,0 +1,374 @@
+/* ==========================================================================
+   💻 ACdesign.com - ESTILOS EXCLUSIVOS PARA EL INDEX.HTML
+   ========================================================================== */
+
+/* 🎨 1. VARIABLES DE TEMA (Control Centralizado) */
+:root {
+  --bg-principal: #09090b;
+  --bg-tarjetas: #18181b;
+  --borde-color: #27272a;
+  --texto-principal: #fafafa;
+  --texto-secundario: #a1a1aa;
+  --sombra: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  --bg-principal: #f4f4f5;
+  --bg-tarjetas: #ffffff;
+  --borde-color: #d4d4d8; /* Gris perfecto para que los contornos se noten */
+  --texto-principal: #09090b;
+  --texto-secundario: #4b5563; /* Gris oscuro ultra legible */
+  --sombra: rgba(0, 0, 0, 0.05);
+}
+
+/* 🧬 2. RESET Y ESTILOS GLOBALES DE LA PÁGINA */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scrollbar-gutter: stable; /* 🎯 Evita el salto horizontal al cambiar de página */
+}
+
+body {
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 📐 3. DISEÑO ESTRUCTURAL (LAYOUT) */
+.max-w-6xl { max-width: 72rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.fixed { position: fixed; }
+.top-4 { top: 1rem; }
+.inset-x-0 { left: 0; right: 0; }
+.z-50 { z-index: 50; }
+
+/* 🧭 4. BARRA DE NAVEGACIÓN (NAVBAR) */
+nav {
+  background-color: var(--bg-tarjetas);
+  border: 1px solid var(--borde-color);
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 20px 25px -5px var(--sombra);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.text-transparent {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient-brand {
+  background-image: linear-gradient(to right, #818cf8, #c084fc, #f472b6);
+}
+
+.hidden { display: none; }
+.gap-8 { gap: 2rem; }
+
+@media (min-width: 768px) {
+  .hidden { display: flex; }
+}
+
+/* Enlaces del centro con ancho fijo antisaltos */
+nav a {
+  color: var(--texto-secundario);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--texto-principal);
+}
+
+/* Botón de cambio de tema e iconos */
+.theme-btn {
+  background: transparent;
+  border: none;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.theme-btn:hover {
+  color: #c084fc;
+}
+
+[data-theme="light"] .theme-btn,
+[data-theme="light"] #themeBtn svg {
+  color: #09090b;
+  stroke: #09090b;
+}
+
+.bg-zinc-50 {
+  background-color: var(--texto-principal);
+  color: var(--bg-principal) !important;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  display: inline-block;
+}
+
+/* 🍔 Menú hamburguesa móvil */
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: var(--bg-tarjetas);
+  border: 1px solid var(--borde-color);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  color: var(--texto-principal);
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .menu-toggle { display: none; }
+}
+
+/* 🍱 5. SISTEMA BENTO GRID PREMIUM */
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:col-span-8 { grid-column: span 8 / span 8; }
+  .lg\:col-span-4 { grid-column: span 4 / span 4; }
+  .lg\:col-span-3 { grid-column: span 3 / span 3; }
+  .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:row-span-2 { grid-row: span 2 / span 2; }
+  .lg\:row-span-3 { grid-row: span 3 / span 3; }
+}
+
+.bento-card {
+  background-color: var(--bg-tarjetas);
+  border: 1px solid var(--borde-color);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px var(--sombra);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, background-color 0.3s;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  border-color: #3f3f46;
+}
+
+[data-theme="light"] .bento-card:hover {
+  border-color: #a1a1aa;
+}
+
+/* ==========================================================================
+   🚀 6. SECCIÓN EXCLUSIVA DE SOLUCIONES / SERVICIOS
+   ========================================================================== */
+
+/* Cabecera de la página */
+.header-soluciones {
+  text-align: center;
+  padding: 8rem 1rem 4rem 1rem;
+  max-width: 4xl;
+  margin: 0 auto;
+}
+
+.header-soluciones h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  margin-bottom: 1rem;
+}
+
+/* Badge o etiqueta premium para los servicios */
+.service-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #c084fc;
+  background-color: rgba(192, 132, 252, 0.1);
+  padding: 0.35rem 0.85rem;
+  border-radius: 2rem;
+  width: fit-content;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+/* Iconos ilustrativos dentro de las tarjetas bento */
+.service-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #818cf8;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+/* 🔗 Estilos adaptativos para los enlaces del footer */
+.footer-link {
+  color: var(--texto-secundario) !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+
+.footer-link:hover {
+  color: var(--texto-principal) !important;
+}
+
+/* Cierre de seguridad para evitar errores fantasmas */
+footer div[style*="position: absolute"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* ==========================================================================
+   📦 SECCIÓN DE SOLUCIONES DE VENTA (BENTO GRID CONECTADO AL BOTÓN)
+   ========================================================================== */
+.bento-grid-solutions {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+  gap: 1.5rem !important;
+  margin-top: 1.5rem !important;
+  max-width: 100% !important;
+}
+
+.bento-sol {
+  width: auto !important; 
+  max-width: 100% !important;
+  height: 280px !important; 
+  padding: 2.5rem 2rem !important;
+  background-color: var(--bg-tarjetas) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid #0b0b0b;
+}
+
+/* Rompemos el bloqueo de texto blanco usando mayor jerarquía específica */
+main .bento-grid-solutions .bento-sol h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: var(--texto-principal) !important; /* Cambia a negro en modo claro y a blanco en oscuro */
+  -webkit-text-fill-color: var(--texto-principal) !important;
+  transition: color 0.3s ease;
+}
+
+main .bento-grid-solutions .bento-sol p {
+  font-size: 0.875rem;
+  color: var(--texto-secundario) !important; /* Cambia al gris ultra legible en modo claro */
+  -webkit-text-fill-color: var(--texto-secundario) !important;
+  line-height: 1.5;
+  max-width: 280px;
+  transition: color 0.3s ease;
+}
+
+.bento-sol-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  background-color: var(--borde-color) !important; /* Combina perfecto con los bordes de tu tema */
+  transition: background-color 0.3s ease;
+}
+
+.bento-sol-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.icon-indigo svg { color: #818cf8 !important; }
+.icon-emerald svg { color: #34d399 !important; }
+
+/* El tag decorativo de fondo corregido para ambos modos */
+main .bento-grid-solutions .bento-sol .bento-sol-tag {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 2rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  /* En modo oscuro usará un gris oscuro visible, y en modo claro un gris suave */
+  color: var(--texto-secundario) !important;
+  -webkit-text-fill-color: var(--texto-secundario) !important;
+  opacity: 0.25 !important; /* Le aplicamos opacidad para que se mantenga como marca de agua sutil */
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   🎨 LOGRA QUE LOS ICONOS RESALTEN EN MODO CLARO
+   ========================================================================== */
+
+/* Intensificamos el color de los iconos cuando el tema claro está activo */
+[data-theme="light"] .bento-sol .icon-indigo svg,
+[data-theme="light"] .bento-sol-icon svg[style*="color: #818cf8"] {
+  color: #4f46e5 !important; /* Un índigo más profundo y sólido */
+  stroke: #1509f7 !important;
+}
+
+[data-theme="light"] .bento-sol .icon-emerald svg,
+[data-theme="light"] .bento-sol-icon svg[style*="color: #34d399"] {
+  color: #4f46e5 !important; /* Un verde esmeralda con presencia y carácter */
+  stroke: #1509f7 !important;
+}
+
+/* ==========================================================================
+   🚀 ACdesign.com - LIBERACIÓN DEL NAVBAR DISRUPTIVO EN EL INDEX
+   ========================================================================== */
+
+/* Forzar que el nav mantenga fondo oscuro y borde estricto en cualquier tema */
+html body header nav {
+  background-color: #18181b !important;
+  border-color: #27272a !important;
+}
+
+/* Forzar el gradiente premium del logo */
+.bg-gradient-brand {
+  background-image: linear-gradient(to right, #818cf8, #c084fc, #f472b6) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  display: inline-block;
+}
+
+/* Mantener iconos y textos del menú en blanco puro en ambos modos */
+header nav a, 
+header nav span,
+header nav .theme-btn {
+  color: #ffffff !important;
+}
+
+header nav a svg,
+header nav .theme-btn svg,
+header nav #themeIcon path {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Corregir el hover de los enlaces para que brillen aún más */
+header nav a:hover {
+  opacity: 0.8;
+}

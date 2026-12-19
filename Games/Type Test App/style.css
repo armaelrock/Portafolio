@@ -1,0 +1,276 @@
+@import url('https://googleapis.com');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+:root {
+  --bg-dark: #020c12;
+  --bg-container: radial-gradient(circle at 50% 40%, #093b4c 0%, #031922 75%, #021118 100%);
+  --text-coming: #7dd3fc;
+  --text-active: #ffffff;
+  --color-correct: #22d3ee;
+  --color-error: #e81c4e;
+  --border-line: rgba(56, 189, 248, 0.18);
+}
+
+body {
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* 2. CONTENEDOR PRINCIPAL */
+.container {
+  position: relative;
+  width: 85vmin;
+  max-width: 750px;
+  padding: 56px 35px 35px 35px;
+  background: var(--bg-container);
+  border-radius: 28px;
+  border: 1px solid var(--border-line);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  height: auto;
+  min-height: fit-content;
+  margin: 40px auto;
+}
+
+/* Selector de idioma perfectamente alineado arriba a la derecha del container */
+.language-container {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(9, 59, 76, 0.4);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.15);
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.lang-btn.active {
+  color: #22d3ee;
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+}
+
+.lang-separator {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+}
+
+/* Contadores superiores */
+.stats {
+  text-align: right;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #b0b3b8;
+  letter-spacing: 0.5px;
+}
+
+.stats span {
+  font-weight: 600;
+  color: var(--color-correct);
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
+}
+
+/* 3. ÁREA DEL TEXTO (OPTIMIZADA PARA LECTURA FLUIDA) */
+#quote {
+  font-family: 'Space Mono', monospace;
+  display: block;
+  text-align: justify;
+  margin: 25px 0;
+  font-size: 1.35rem;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.4);
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Estilo para las letras que vas escribiendo bien */
+.success {
+  color: var(--color-correct);
+  font-weight: 500;
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+  display: inline;
+}
+
+/* Estilo para los errores */
+.fail {
+  color: #ffffff;
+  background-color: var(--color-error);
+  border-radius: 3px;
+  padding: 0 2px;
+  animation: shake 0.2s ease-in-out;
+  display: inline;
+  box-shadow: 0 0 10px rgba(232, 28, 78, 0.5);
+}
+
+/* La letra exacta en la que el usuario debe teclear */
+.current-char {
+  color: var(--text-active);
+  font-weight: bold;
+  position: relative;
+  background-color: rgba(34, 211, 238, 0.2);
+  border-bottom: 2px solid var(--color-correct);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* 4. CONTROLES Y ENTRADA DE TEXTO */
+textarea {
+  resize: none;
+  width: 100%;
+  background-color: rgba(2, 12, 18, 0.65);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 22px 16px;
+  min-height: 110px;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: 'Space Mono', monospace;
+  font-size: 18px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+}
+
+
+textarea:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+}
+
+textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Contenedor flexible de controles modernos en lugar de float */
+.buttons-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+}
+
+button {
+  background-color: rgba(9, 59, 76, 0.6);
+  color: #ffffff;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: #0d4a5e;
+  border-color: #22d3ee;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+}
+
+#start-test {
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
+#stop-test {
+  background-color: rgba(232, 28, 78, 0.2);
+  border-color: var(--color-error);
+}
+
+#stop-test:hover {
+  background-color: var(--color-error);
+  box-shadow: 0 0 15px rgba(232, 28, 78, 0.4);
+}
+
+#toggle-sound {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+#toggle-sound.sound-off {
+  background-color: rgba(232, 28, 78, 0.15);
+  border-color: var(--color-error);
+  color: #ff8fa3;
+}
+
+/* 5. SECCIÓN DE RESULTADOS */
+.result {
+  margin-top: 40px;
+  border-top: 1px solid var(--border-line);
+  padding-top: 25px;
+}
+
+.result h3 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 22px;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: space-around;
+}
+
+.wrapper p {
+  text-align: center;
+  color: #7dd3fc;
+  font-size: 0.9rem;
+}
+
+.wrapper span,
+.wrapper p span,
+#wpm,
+#accuracy {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--color-correct) !important;
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+  margin-top: 5px;
+}
+
+/* 6. ANIMACIÓN */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+}

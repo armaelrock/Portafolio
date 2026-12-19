@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <title>28 Console Encryptor</title>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🔐 CONSOLA ENCRIPTADOR</h1>
+
+    <!-- PANEL DE CONTROL: Audio e Idioma -->
+    <div class="sound-wrapper" style="display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 15px;">
+      <div class="lang-toggle" id="btn-lang"
+        style="display: flex; align-items: center; border: 1px solid #ff9933; padding: 4px 10px; border-radius: 4px; color: #ff9933; font-size: 0.75rem; cursor: pointer; user-select: none;">
+        <span>🌐 ESP</span>
+      </div>
+      <div class="sfx-toggle" id="btn-sound">
+        <span>🔊 SFX: ON</span>
+      </div>
+    </div>
+
+    <label for="message" style="color: #ff9933; font-size: 1.2rem">Mensaje:</label>
+
+    <textarea id="message" rows="5" cols="5" style="color: #fff;" placeholder="Escribe tu mensaje..."></textarea>
+
+    <label for="key" style="color: #ff9933; font-size: 1.2rem">Llave:🔑</label>
+    <!-- ¡NUEVO!: Contenedor para alinear la llave con el botón del ojo -->
+    <div class="key-wrapper"
+      style="position: relative; display: flex; align-items: center; width: 100%; margin-bottom: 15px;">
+      <!-- Iniciamos el input como 'password' para que oculte la clave por defecto -->
+      <input type="password" id="key" value="acdesigner" style="color: #fff; margin-bottom: 0; padding-right: 45px;"
+        size="50">
+      <button id="toggle-key-view" type="button"
+        style="position: absolute; right: 10px; background: transparent; color: #ff9933; width: auto; height: auto; border: none; font-size: 1.1rem; cursor: pointer; user-select: none;">👁️</button>
+    </div>
+
+    <div class="buttons">
+      <button id="enc-bt">Encriptar</button>
+      <button id="dec-bt">Desencriptar</button>
+    </div>
+
+    <h2>Resultado:</h2>
+    <div id="result"></div>
+
+    <button id="copy-btn" style="background: #22a8cd; color: #0b0d10; margin-top: 15px;">📋 Copiar Código</button>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

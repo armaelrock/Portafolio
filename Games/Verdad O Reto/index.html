@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Fuente Pixel Art Oficial -->
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <title>21 Verdad o Reto</title>
+</head>
+
+<body>
+
+  <div class="wrapper">
+    
+    <!-- Panel Izquierdo: Jugadores 1, 2 y 3 -->
+    <div class="side-panel left-panel">
+      <div class="player-card" id="p-0"><span class="p-num">1</span><span class="p-name">JUGADOR 1</span><span class="p-score">1000 PTS</span></div>
+      <div class="player-card" id="p-1"><span class="p-num">2</span><span class="p-name">JUGADOR 2</span><span class="p-score">1000 PTS</span></div>
+      <div class="player-card" id="p-2"><span class="p-num">3</span><span class="p-name">JUGADOR 3</span><span class="p-score">1000 PTS</span></div>
+    </div>
+
+    <!-- Escenario Central de la Ruleta -->
+    <div class="container">
+      <canvas id="wheel" width="450" height="450"></canvas>
+      <button id="spin-btn">Spin</button>
+      <img src="img/spinner-arrow.svg" alt="Arrow">
+    </div>
+
+    <!-- Panel Derecho: Jugadores 4, 5 y 6 -->
+    <div class="side-panel right-panel">
+      <div class="player-card" id="p-3"><span class="p-num">4</span><span class="p-name">JUGADOR 4</span><span class="p-score">1000 PTS</span></div>
+      <div class="player-card" id="p-4"><span class="p-num">5</span><span class="p-name">JUGADOR 5</span><span class="p-score">1000 PTS</span></div>
+      <div class="player-card" id="p-5"><span class="p-num">6</span><span class="p-name">JUGADOR 6</span><span class="p-score">1000 PTS</span></div>
+    </div>
+
+    <!-- Pantalla de comandos flotante bilingüe -->
+    <div id="final-value">
+      <!-- Selector de idioma integrado en el hardware -->
+      <div class="lang-selector">
+        <button id="lang-es" class="lang-btn active">ES</button>
+        <button id="lang-en" class="lang-btn">EN</button>
+      </div>
+
+      <div id="console-screen">
+        <p>CLICK SPIN TO START THE GAME</p>
+      </div>
+      
+      <!-- FASE 1: Elección del jugador retado -->
+      <div id="phase-1-buttons" class="hidden btn-group">
+        <button id="btn-truth" class="btn-console yellow">VERDAD</button>
+        <button id="btn-dare" class="btn-console orange">RETO</button>
+        <button id="btn-flee" class="btn-console red">✕ HUIR</button>
+      </div>
+
+      <!-- FASE 2: Votación del grupo -->
+      <div id="phase-2-buttons" class="hidden btn-group">
+        <button id="btn-yes" class="btn-console yellow">SÍ</button>
+        <button id="btn-no" class="btn-console red">NO</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

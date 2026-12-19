@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.ico">
+  <title>AC Design | Diseñador Gráfico &amp; Desarrollador Web</title>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent);"></span>
+      AC Design · Portafolio
+    </div>
+
+    <nav class="suggestions" style="padding:0; margin-left:auto;">
+      <a href="#proyectos-locales" class="nav-pill">Demos Locales</a>
+      <a href="#galeria-diseno" class="nav-pill">Diseño Gráfico</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" class="nav-pill">LinkedIn</a>
+    </nav>
+  </header>
+
+  <!-- Aquí tu script.js inyectará tu perfil real de GitHub + tus proyectos + tu galería -->
+  <main id="result"></main>
+
+  <!-- Visor ampliado para tus trabajos de diseño gráfico -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <div style="display:flex; align-items:center; gap:15px; max-width:95%;">
+      <button type="button" onclick="changePhoto(-1, event)" class="nav-pill"
+        style="font-size:20px; cursor:pointer; background:var(--card);">←</button>
+      <img id="lightbox-img" src="" alt="Vista ampliada" onclick="event.stopPropagation()">
+      <button type="button" onclick="changePhoto(1, event)" class="nav-pill"
+        style="font-size:20px; cursor:pointer; background:var(--card);">→</button>
+    </div>
+    <p id="lightbox-caption"></p>
+  </div>
+
+
+  <main id="result"></main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

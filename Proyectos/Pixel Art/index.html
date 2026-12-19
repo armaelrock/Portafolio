@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdeisng.png">
+  <title>01 Pixel Generator</title>
+</head>
+
+<body>
+
+  <!-- Ventana flotante de controles -->
+  <div class="wrapper">
+    
+    <!--BARRA DE AGARRE (HANDLE) -->
+    <div class="window-handle">
+      <div class="handle-dots">•••</div>
+      <!-- Selector de Idiomas integrado en la barra -->
+      <div class="language-switcher">
+        <button id="btn-es" class="lang-btn active">ES</button>
+        <button id="btn-en" class="lang-btn">EN</button>
+      </div>
+    </div>
+
+    <h2 data-translate="title">Pixel Generator</h2>
+
+    <div class="options">
+      <!-- Ajustes del tamaño de la cuadrícula y pixeles -->
+      <div class="opt-section" style="flex-direction: column; gap: 12px;">
+        <div style="display: flex; gap: 10px; width: 100%;">
+          <div class="slider">
+            <label for="width-range" data-translate="width">Grid Width</label>
+            <div class="slider-input-wrapper">
+              <input type="range" id="width-range" min="1" max="100" value="40">
+              <span id="width-value">40</span>
+            </div>
+          </div>
+          <div class="slider">
+            <label for="height-range" data-translate="height">Grid Height</label>
+            <div class="slider-input-wrapper">
+              <input type="range" id="height-range" min="1" max="100" value="40">
+              <span id="height-value">40</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider: Tamaño del Pixel -->
+        <div class="slider">
+          <label for="size-range" data-translate="size">Pixel Size (px)</label>
+          <div class="slider-input-wrapper">
+            <input type="range" id="size-range" min="5" max="50" value="20">
+            <span id="size-value">20</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Herramientas de Dibujo -->
+      <div class="opt-section tools-section">
+        <div class="color-picker-wrapper">
+          <label for="color-input" data-translate="color">Color</label>
+          <input type="color" id="color-input" value="#8a2be2">
+        </div>
+        <div class="btn-group">
+          <button id="paint-btn" class="active" data-translate="paint">✏️ Paint</button>
+          <button id="bucket-btn" data-translate="bucket">🪣 Bucket</button>
+          <button id="erase-btn" data-translate="erase">🧹 Erase</button>
+        </div>
+      </div>
+
+      <!-- Botones de Acción (Crear, Limpiar, Deshacer y Guardar) -->
+      <div class="opt-section action-section-container">
+        <div class="action-row">
+          <button id="submit-grid" class="btn-primary" data-translate="create">Create Grid</button>
+          <button id="clear-grid" class="btn-danger" data-translate="clear">Clear Grid</button>
+        </div>
+        <div class="action-row">
+          <button id="undo-btn" class="btn-undo" data-translate="undo">↩️ Undo</button>
+          <button id="save-btn" class="btn-save" data-translate="save">💾 Save PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

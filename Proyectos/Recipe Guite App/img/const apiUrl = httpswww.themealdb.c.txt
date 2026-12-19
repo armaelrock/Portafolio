@@ -1,0 +1,8 @@
+const apiUrl = "https://www.themealdb.com/api/json/v1/1/search.php?s="
+
+
+const API_URL = "https://the-mexican-food-db.p.rapidapi.com/";
+const RAPIDAPI_HOST = "the-mexican-food-db.p.rapidapi.com";
+const RAPIDAPI_KEY = "f4774cbf81msh6286608e46418e3p12fb9ejsn8f5e502b9e2e";
+
+const API_URL = "https://rapidapi.com";

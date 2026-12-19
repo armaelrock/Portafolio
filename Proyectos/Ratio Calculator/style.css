@@ -1,0 +1,246 @@
+@import url('https://googleapis.com');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #020c12;
+  padding: 20px;
+}
+
+/* Contenedor del selector de idioma (ES / EN) */
+.language-container {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(9, 59, 76, 0.4);
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.05);
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.lang-btn.active {
+  color: #22d3ee;
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+}
+
+.lang-separator {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+}
+
+/* Contenedor Principal */
+.container {
+  position: relative;
+  /* <--- Clave para posicionar los botones dentro */
+  width: 100%;
+  max-width: 420px;
+  background: radial-gradient(circle at 50% 40%, #093b4c 0%, #031922 75%, #021118 100%);
+  padding: 48px 28px 36px 28px;
+  /* Aumentamos un poco el padding superior para dar espacio */
+  border-radius: 28px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.language-container {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(9, 59, 76, 0.4);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.15);
+}
+
+h2 {
+  text-align: center;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 30px;
+}
+
+h2 span {
+  display: block;
+  color: #22d3ee;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Contenedor de las perillas */
+.dials-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.dial-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.colon {
+  font-size: 2.2rem;
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 24px;
+}
+
+/* Perilla estilo radio FM */
+.dial-wheel {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #0d4a5e, #04202b 70%, #02131a 100%);
+  border: 2px solid rgba(125, 211, 252, 0.45);
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.7),
+    inset 0 2px 6px rgba(186, 230, 253, 0.25),
+    0 0 20px rgba(14, 165, 233, 0.15);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dial-wheel:hover,
+.dial-wheel.active {
+  border-color: #22d3ee;
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.8),
+    inset 0 2px 8px rgba(186, 230, 253, 0.35),
+    0 0 30px rgba(34, 211, 238, 0.4);
+}
+
+/* Anillo que gira el punto neón */
+.dial-dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.08s ease-out;
+}
+
+.dial-dot::after {
+  content: "";
+  position: absolute;
+  bottom: 16px;
+  left: 26px;
+  width: 10px;
+  height: 10px;
+  background: #22d3ee;
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px #22d3ee,
+    0 0 18px #22d3ee,
+    -6px 8px 14px rgba(34, 211, 238, 0.7);
+}
+
+/* Número en pantalla (no bloquea el arrastre) */
+.dial-value {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 200;
+  pointer-events: none;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+.dial-label {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+/* Cajas de Width y Height */
+.box {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wrapper-2,
+.wrapper-3 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  color: #7dd3fc;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+.box input {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(2, 12, 18, 0.65);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 200;
+  text-align: center;
+  outline: none;
+  transition: all 0.2s ease;
+  -moz-appearance: textfield;
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+
+.box input:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

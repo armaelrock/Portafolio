@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="img/ACdeisng.png" />
+  <title>Adivina la Palabra es/en</title>
+</head>
+
+<body>
+  <div class="wrapper">
+    <!-- Selector plano incrustado arriba a la derecha -->
+    <div class="lang-selector">
+      <button class="lang-btn active" onclick="setLanguage('es')">ES</button>
+      <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+    </div>
+
+    <h1 data-translate="title">Adivina la Palabra</h1>
+    <div class="content">
+      <!-- Input con spellcheck="false" del Protocolo Alfa -->
+      <input type="text" class="type-input" maxlength="1" spellcheck="false" />
+      <div class="word"></div>
+      <div class="info">
+        <!-- haciendo la juntación del texto traducible separado de los números dinámicos -->
+        <p class="score"><span data-translate="score">🏆 Puntos:</span> <span>0</span></p>
+        <p class="timer"><span data-translate="timer">🕒 Tiempo:</span> <span>30</span>s</p>
+
+        <p class="guess"><span data-translate="guess">Conjeturas:</span> <span></span></p>
+        <p class="wrong"><span data-translate="wrong">Errores:</span> <span></span></p>
+        <p class="hint"><span data-translate="hint">Pista:</span> <span></span></p>
+      </div>
+
+      <div class="buttons">
+        <button class="reset" data-translate="btn_reset">Nuevo Juego</button>
+        <button class="showhint" data-translate="btn_hint">Ver Pista</button>
+      </div>
+    </div>
+
+    <!-- MODAL INTEGRADO ESTILO XO -->
+    <div class="cyber-modal" id="cyberModal">
+      <div class="modal-box">
+        <h2 class="modal-title" id="modalTitle">SYSTEM ALERT</h2>
+        <p class="modal-text" id="modalText">Mensaje del sistema...</p>
+        <button class="modal-btn" id="modalCloseBtn" data-translate="btn_accept">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="words-db.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

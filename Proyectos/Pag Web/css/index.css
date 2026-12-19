@@ -1,0 +1,550 @@
+/* ==========================================================================
+   💻 ACdesign.com - ESTILOS EXCLUSIVOS PARA EL INDEX.HTML
+   ========================================================================== */
+
+/* 🎨 1. VARIABLES DE TEMA (Control Centralizado) */
+:root {
+  --bg-principal: #09090b;
+  --bg-tarjetas: #18181b;
+  --borde-color: #27272a;
+  --texto-principal: #fafafa;
+  --texto-secundario: #a1a1aa;
+  --sombra: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  --bg-principal: #f4f4f5;
+  --bg-tarjetas: #ffffff;
+  --borde-color: #707071;
+  /* Gris perfecto para que los contornos se noten */
+  --texto-principal: #09090b;
+  --texto-secundario: #070707;
+  /* Gris oscuro ultra legible */
+  --sombra: rgba(0, 0, 0, 0.1);
+  border: 1.5 solid #070707;
+}
+
+/* 🧬 2. RESET Y ESTILOS GLOBALES DE LA PÁGINA */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
+  /* 🎯 Evita el salto horizontal al cambiar de página */
+}
+
+body {
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 📐 3. DISEÑO ESTRUCTURAL (LAYOUT) */
+.max-w-6xl {
+  max-width: 72rem;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.top-4 {
+  top: 1rem;
+}
+
+.inset-x-0 {
+  left: 0;
+  right: 0;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+/* 🧭 4. BARRA DE NAVEGACIÓN (NAVBAR) */
+nav {
+  background-color: var(--bg-tarjetas);
+  border: 1px solid var(--borde-color);
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 20px 25px -5px var(--sombra);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.text-transparent {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient-brand {
+  background-image: linear-gradient(to right, #818cf8, #c084fc, #f472b6);
+}
+
+.hidden {
+  display: none;
+}
+
+.gap-8 {
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .hidden {
+    display: flex;
+  }
+}
+
+/* Enlaces del centro con ancho fijo antisaltos */
+nav a {
+  color: var(--texto-secundario);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--texto-principal);
+}
+
+/* Botón de cambio de tema e iconos */
+.theme-btn {
+  background: transparent;
+  border: none;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.theme-btn:hover {
+  color: #c084fc;
+}
+
+[data-theme="light"] .theme-btn,
+[data-theme="light"] #themeBtn svg {
+  color: #09090b;
+  stroke: #09090b;
+}
+
+.bg-zinc-50 {
+  background-color: var(--texto-principal);
+  color: var(--bg-principal) !important;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  display: inline-block;
+}
+
+/* 🍔 Menú hamburguesa móvil */
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: var(--bg-tarjetas);
+  border: 1px solid var(--borde-color);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  color: var(--texto-principal);
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* 🍱 5. SISTEMA BENTO GRID PREMIUM */
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .lg\:col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+
+  .lg\:col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .lg\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .lg\:col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .lg\:row-span-2 {
+    grid-row: span 2 / span 2;
+  }
+
+  .lg\:row-span-3 {
+    grid-row: span 3 / span 3;
+  }
+}
+
+.bento-card {
+  background-color: var(--bg-tarjetas);
+  border: 1px solid var(--borde-color);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px var(--sombra);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, background-color 0.3s;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  border-color: #3f3f46;
+}
+
+[data-theme="light"] .bento-card:hover {
+  border-color: #a1a1aa;
+}
+
+/* Limpieza de contenedores inline rebeldes y bordes del +99% */
+.bento-card div,
+.bento-card span,
+.bento-card p {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Clases tipográficas de utilidad */
+.text-4xl {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--texto-principal);
+}
+
+.text-zinc-400 {
+  color: var(--texto-secundario);
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-black {
+  font-weight: 900;
+}
+
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+/* 🎡 6. MARQUESINA INFINITA (INDUSTRIAS) */
+.marquee-wrapper {
+  position: relative;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  padding: 1rem 0;
+  border-color: transparent !important;
+}
+
+.marquee-wrapper::before,
+.marquee-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-principal), transparent);
+}
+
+.marquee-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-principal), transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scrollMarquee 25s linear infinite;
+  gap: 3rem;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  color: var(--texto-secundario);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s;
+}
+
+.marquee-item:hover {
+  color: var(--texto-principal);
+}
+
+@keyframes scrollMarquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   📢 7. SECCIÓN CTA Y PIE DE PÁGINA (FOOTER REDONDEADO Y PULIDO)
+   ========================================================================== */
+
+/* Contenedor principal del footer */
+footer {
+  margin-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+/* Tarjeta del pie de página principal */
+.footer-card {
+  background-color: var(--bg-tarjetas) !important;
+  border: 1px solid var(--borde-color) !important;
+  border-radius: 1.5rem !important;
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 10px 15px -3px var(--sombra);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+@media (min-width: 768px) {
+  .footer-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Enlaces del Footer */
+.footer-nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+/* Estado base de los enlaces del footer */
+.footer-nav a {
+  color: var(--texto-secundario);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: bold;
+  transition: color 0.2s ease;
+}
+
+.footer-nav a:hover {
+  color: var(--texto-principal);
+}
+
+/* Reglas universales para el modo texto */
+footer h2 {
+  font-weight: 900 !important;
+}
+
+/* Hover adaptativo para Modo Oscuro (Por defecto) */
+body:not([data-theme="light"]) .footer-nav a:hover {
+  color: #ffffff !important; /* Blanco brillante sobre fondo oscuro */
+}
+
+/* Hover adaptativo para Modo Claro */
+[data-theme="light"] .footer-nav a:hover {
+  color: #09090b !important; /* Negro/Gris oscuro sobre fondo claro */
+}
+
+body:not([data-theme="light"]) footer p,
+body:not([data-theme="light"]) footer span {
+  color: #a1a1aa !important;
+}
+
+/* MODO CLARO */
+[data-theme="light"] footer h2 {
+  color: #09090b !important;
+}
+
+[data-theme="light"] footer p,
+[data-theme="light"] footer span {
+  color: #4b5563 !important;
+}
+
+[data-theme="light"] .footer-card {
+  border-color: var(--borde-color) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Remover elementos basura o gradientes absolutos duplicados */
+footer div[style*="position: absolute"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* 🔗 Estilos adaptativos para los enlaces del footer */
+.footer-link {
+  color: var(--texto-secundario) !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+
+/* Hover dinámico inteligente según el tema */
+.footer-link:hover {
+  color: var(--texto-principal) !important;
+}
+
+
+
+/* ==========================================================================
+   🧭 COHETE DE INYECCIÓN DE COLOR PARA EL BOTÓN DE TEMA (SOL / LUNA)
+   ========================================================================== */
+#themeBtn,
+.theme-btn {
+  border: none !important;
+  background: transparent !important;
+}
+
+#themeBtn svg,
+.theme-btn svg,
+#themeBtn path,
+.theme-btn path {
+  width: 1.3rem !important;
+  height: 1.3rem !important;
+  min-width: 1.3rem !important;
+  min-height: 1.3rem !important;
+  display: block !important;
+  stroke-width: 2.5 !important;
+  fill: none !important;
+}
+
+/* 🌙 FUERZA COLOR BLANCO BRILLANTE EN MODO OSCURO (CUANDO NO HAY DATA-THEME) */
+body:not([data-theme="light"]) #themeBtn svg,
+body:not([data-theme="light"]) #themeBtn path,
+body:not([data-theme="light"]) .theme-btn svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* ☀️ FUERZA COLOR NEGRO PURO EN MODO CLARO */
+[data-theme="light"] #themeBtn svg,
+[data-theme="light"] #themeBtn path,
+[data-theme="light"] .theme-btn svg {
+  color: #09090b !important;
+  stroke: #09090b !important;
+}
+
+/* ==========================================================================
+   ☀️🌙 EL FIX DEFINITIVO Y LÓGICO PARA EL BOTÓN DE TEMA (SIEMPRE BLANCO)
+   ========================================================================== */
+
+#themeBtn,
+.theme-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer;
+}
+
+/* Como la Navbar siempre es oscura (#18181b), los iconos SIEMPRE deben ser blancos */
+#themeBtn svg,
+#themeBtn path,
+.theme-btn svg,
+.theme-btn path,
+[data-theme="light"] #themeBtn svg,
+[data-theme="light"] #themeBtn path {
+  color: #ffffff !important;
+  /* Fuerza color blanco */
+  stroke: #ffffff !important;
+  /* Dibuja las líneas en blanco brillante */
+  fill: none !important;
+  /* Quita cualquier relleno oscuro interno */
+  width: 1.3rem !important;
+  height: 1.3rem !important;
+  display: block !important;
+}
+
+/* Efecto hover: cambia a morado premium al pasar el mouse en cualquier modo */
+#themeBtn:hover svg,
+.theme-btn:hover svg {
+  color: #c084fc !important;
+  stroke: #c084fc !important;
+}
+
+/* 🚀 BOTÓN COMENZAR AHORA - BLINDAJE NEGRO FIJO ALWAYS */
+footer a[style*="color: #000"],
+.btn-comenzar, 
+a[href="contacto.html"].bg-zinc-50 {
+  background-color: #09090b !important; /* Fondo negro puro fijo */
+  color: #ffffff !important;            /* Texto blanco puro fijo */
+  border-radius: 0.75rem !important;
+  padding: 1rem 2rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  transition: transform 0.2s, opacity 0.2s !important;
+}
+
+/* Hover controlado: escala y opacidad sutil sin tocar los colores */
+footer a[style*="color: #000"]:hover,
+.btn-comenzar:hover,
+a[href="contacto.html"].bg-zinc-50:hover {
+  background-color: #18181b !important; /* Un gris oscuro muy sutil al pasar el cursor */
+  color: #ffffff !important;            /* Se congela el texto en blanco */
+  opacity: 0.9 !important;
+  transform: scale(1.05) !important;    /* Tu animación pro de tamaño */
+}
