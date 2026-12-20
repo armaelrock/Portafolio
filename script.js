@@ -219,7 +219,7 @@ function renderPortfolio({ user = null, repos = [] }) {
   const localHTML = PROYECTOS_LOCALES.map(
     (item) => `
     <article class="dev-card">
-      <a href="${escapeHTML(item.demo)}" class="dev-thumb">
+      <a href="${escapeHTML(item.demo)}" target="_blank" rel="noopener noreferrer" class="dev-thumb">
         <img src="${escapeHTML(item.imagen)}" alt="Captura de ${escapeHTML(item.titulo)}" loading="lazy">
         <span class="dev-num">${escapeHTML(item.numero)}</span>
       </a>
@@ -230,8 +230,8 @@ function renderPortfolio({ user = null, repos = [] }) {
           ${item.puntos.map((p) => `<li>${escapeHTML(p)}</li>`).join("")}
         </ul>
         <div class="card-buttons">
-          <a href="${proyecto.demo}" target="_blank" rel="noopener noreferrer" class="btn-demo">Demo</a>
-          <a href="${proyecto.codigo}" target="_blank" rel="noopener noreferrer" class="btn-code">Código</a>
+          <a href="${escapeHTML(item.demo)}" target="_blank" rel="noopener noreferrer" class="btn-demo">Demo</a>
+          <a href="${escapeHTML(item.codigo)}" target="_blank" rel="noopener noreferrer" class="btn-code">Código</a>
         </div>
       </div>
     </article>
