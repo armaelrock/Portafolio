@@ -216,7 +216,6 @@ function renderPortfolio({ user = null, repos = [] }) {
 `,
   ).join("");
 
-  
   const localHTML = PROYECTOS_LOCALES.map(
     (item) => `
     <article class="dev-card">
@@ -230,16 +229,15 @@ function renderPortfolio({ user = null, repos = [] }) {
         <ul class="dev-tags">
           ${item.puntos.map((p) => `<li>${escapeHTML(p)}</li>`).join("")}
         </ul>
-        <div class="dev-actions">
-          <a href="${escapeHTML(item.demo)}" class="btn-demo">Demo</a>
-          <a href="${escapeHTML(item.codigo)}" target="_blank" rel="noopener" class="btn-code">Código</a>
+        <div class="card-buttons">
+          <a href="${proyecto.demo}" target="_blank" rel="noopener noreferrer" class="btn-demo">Demo</a>
+          <a href="${proyecto.codigo}" target="_blank" rel="noopener noreferrer" class="btn-code">Código</a>
         </div>
       </div>
     </article>
   `,
   ).join("");
 
-  
   const reposHTML =
     topRepos.length === 0
       ? ""

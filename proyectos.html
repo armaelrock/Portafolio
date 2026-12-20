@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/ACdesnig.ico">
+  <title>AC Design | Laboratorio de Proyectos Web</title>
+  <style>
+    .catalog-header {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .catalog-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent);"></span>
+      AC Design · Laboratorio Web
+    </div>
+    <nav class="suggestions" style="padding:0; margin-left:auto;">
+      <a href="index.html" class="nav-pill">← Volver al Portafolio</a>
+      <a href="proyectos.html" class="nav-pill">Ver todos los proyectos (15+)</a>
+
+    </nav>
+  </header>
+
+  <main>
+    <div class="catalog-header">
+      <div>
+        <h1 style="margin:0 0 6px; font-size:26px;">Todos mis Proyectos Web</h1>
+        <p class="muted" style="margin:0;">Explora y prueba en vivo mis juegos, consumo de APIs y retos de JavaScript.
+        </p>
+      </div>
+
+      <div class="filter-bar" id="filters">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="games">Juegos</button>
+        <button class="filter-btn" data-filter="api">APIs</button>
+        <button class="filter-btn" data-filter="proyectos">UI / Retos</button>
+      </div>
+    </div>
+
+    <div class="catalog-grid" id="catalog-grid"></div>
+  </main>
+
+  <script>
+    const TODOS_LOS_PROYECTOS = [
+      // --- GAMES (13) ---
+      {
+        numero: "#01",
+        categoria: "games",
+        imagen: "img/previews/verdad.jpg",
+        titulo: "Verdad o Reto (Ruleta)",
+        descripcion: "Juego multijugador con ruleta animada en Canvas y sistema de puntaje por turnos.",
+        puntos: ["HTML5 Canvas", "JavaScript", "Diseño UI Gamer"],
+        demo: "Games/Verdad O Reto/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#02",
+        categoria: "games",
+        imagen: "img/previews/snake.jpg",
+        titulo: "Snake Game",
+        descripcion: "El clásico juego de la serpiente con detección de colisiones y control por teclado.",
+        puntos: ["Game Loop", "Eventos de Teclado", "Canvas / Grid"],
+        demo: "Games/Snake Game/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#03",
+        categoria: "games",
+        imagen: "img/previews/asteroides.jpg",
+        titulo: "Asteroides",
+        descripcion: "Nave espacial en Canvas con física de movimiento, disparos y destrucción de asteroides.",
+        puntos: ["Trigonometría", "Colisiones", "Canvas 2D"],
+        demo: "Games/Asteroides/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#04",
+        categoria: "games",
+        imagen: "img/previews/xo.jpg",
+        titulo: "XO Game (Gato)",
+        descripcion: "Tres en raya interactivo con detección automática de ganador y reinicio de partida.",
+        puntos: ["Lógica de Matrices", "DOM Dinámico", "CSS Grid"],
+        demo: "Games/XO Game/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#05",
+        categoria: "games",
+        imagen: "img/previews/ark.jpg",
+        titulo: "Ark Game",
+        descripcion: "Clásico juego arcade de bloques con rebote de pelota, físicas y niveles.",
+        puntos: ["HTML5 Canvas", "Detección de Colisiones", "RequestAnimationFrame"],
+        demo: "Games/Ark game/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#06",
+        categoria: "games",
+        imagen: "img/previews/palabra.jpg",
+        titulo: "Adivina la Palabra",
+        descripcion: "Juego de lógica y vocabulario donde debes descubrir la palabra oculta con pistas.",
+        puntos: ["Manipulación de Strings", "Eventos de Teclado", "JavaScript"],
+        demo: "Games/Adivina la palabra/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#07",
+        categoria: "games",
+        imagen: "img/previews/speed.jpg",
+        titulo: "Speed Memory",
+        descripcion: "Reto de memoria visual contra reloj con animaciones 3D al voltear cartas.",
+        puntos: ["Transformaciones CSS 3D", "Temporizadores", "Lógica de Estado"],
+        demo: "Games/Speed Memory/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#08",
+        categoria: "games",
+        imagen: "img/previews/spin.jpg",
+        titulo: "Spin Wheel",
+        descripcion: "Ruleta interactiva personalizable con física de desaceleración y selección aleatoria.",
+        puntos: ["Canvas 2D", "Trigonometría", "Animación Fluida"],
+        demo: "Games/Spin Whell/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#09",
+        categoria: "games",
+        imagen: "img/previews/type.jpg",
+        titulo: "Type Test App",
+        descripcion: "Prueba de velocidad de mecanografía con cálculo en tiempo real de palabras por minuto.",
+        puntos: ["Eventos de Teclado", "Cálculo WPM", "DOM Dinámico"],
+        demo: "Games/Type Test App/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#10",
+        categoria: "games",
+        imagen: "img/previews/electric.jpg",
+        titulo: "Electric Maze",
+        descripcion: "Laberinto de precisión donde debes guiar el cursor sin tocar los bordes electrificados.",
+        puntos: ["Eventos de Mouse", "Canvas / Geometría", "JavaScript"],
+        demo: "Games/electric maze/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#11",
+        categoria: "games",
+        imagen: "img/previews/coin.jpg",
+        titulo: "Flip a Coin",
+        descripcion: "Simulador de volado con animación de moneda en 3D y contador de estadísticas.",
+        puntos: ["CSS Keyframes 3D", "Math.random", "UI Interactiva"],
+        demo: "Games/flip a coin/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#12",
+        categoria: "games",
+        imagen: "img/previews/hahaha.jpg",
+        titulo: "Hahaha",
+        descripcion: "Minijuego interactivo de reflejos y entretenimiento con sonidos y animaciones dinámicas.",
+        puntos: ["Manipulación DOM", "Web Audio / Eventos", "JavaScript"],
+        demo: "Games/hahaha/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#13",
+        categoria: "proyectos",
+        imagen: "img/previews/textovos.jpg",
+        titulo: "Text to Speech",
+        descripcion: "Herramienta interactiva que convierte texto escrito en voz utilizando la API nativa del navegador.",
+        puntos: ["Web Speech API", "Selectores de Voz", "JavaScript"],
+        demo: "Games/Text to Speech/index.html",
+        codigo: "https://github.com"
+      },
+
+      // --- API (6) ---
+      {
+        numero: "#14",
+        categoria: "api",
+        imagen: "img/previews/clima.jpg",
+        titulo: "App Clima",
+        descripcion: "Consulta meteorológica en tiempo real por ciudad con iconos dinámicos y pronóstico.",
+        puntos: ["Fetch API", "Async / Await", "Consumo JSON"],
+        demo: "API/App Clima/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#15",
+        categoria: "api",
+        imagen: "img/previews/gia.jpg",
+        titulo: "Consola Gia",
+        descripcion: "Interfaz estilo consola interactiva conectada a servicios externos con respuestas dinámicas.",
+        puntos: ["Fetch API", "UI Tipo Terminal", "Asincronía"],
+        demo: "API/Consola Gia/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#16",
+        categoria: "api",
+        imagen: "img/previews/pelis.jpg",
+        titulo: "Consola Pelis",
+        descripcion: "Buscador de películas y series con sinopsis, calificaciones y pósters desde API REST.",
+        puntos: ["API REST", "Buscador en Vivo", "CSS Grid"],
+        demo: "API/Consola Pelis/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#17",
+        categoria: "api",
+        imagen: "img/previews/cripto.jpg",
+        titulo: "Cripto App",
+        descripcion: "Monitor en tiempo real de precios y capitalización de las principales criptomonedas.",
+        puntos: ["Fetch API", "Formateo de Divisas", "JavaScript"],
+        demo: "API/Cripto App/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#18",
+        categoria: "api",
+        imagen: "img/previews/currency.jpg",
+        titulo: "Currency Converter",
+        descripcion: "Conversor de divisas internacionales con tasas de cambio actualizadas al instante.",
+        puntos: ["Exchange Rate API", "Intl.NumberFormat", "DOM"],
+        demo: "API/Currency Converter/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#19",
+        categoria: "api",
+        imagen: "img/previews/clima.jpg",
+        titulo: "Weather App",
+        descripcion: "Aplicación del clima con detección de ubicación y métricas detalladas de humedad y viento.",
+        puntos: ["Geolocation / API", "Async / Await", "Responsive UI"],
+        demo: "API/Weather App/index.html",
+        codigo: "https://github.com"
+      },
+      // --- PROYECTOS: BLOQUE A (#20 al #24) ---
+      {
+        numero: "#20",
+        categoria: "proyectos",
+        imagen: "img/previews/calcula.jpg",
+        titulo: "Calculadora",
+        descripcion: "Calculadora funcional con operaciones aritméticas básicas, historial y soporte para teclado.",
+        puntos: ["Lógica Matemática", "Eventos DOM", "CSS Grid"],
+        demo: "Proyectos/Calculadora/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#21",
+        categoria: "proyectos",
+        imagen: "img/previews/cotiza.jpg",
+        titulo: "Consola Cotizaciones",
+        descripcion: "Cotizador de criptomonedas en tiempo real con conversión a distintas monedas locales.",
+        puntos: ["Fetch API", "Selectores Dinámicos", "JavaScript"],
+        demo: "Proyectos/Consola Cotizaciones/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#22",
+        categoria: "proyectos",
+        imagen: "img/previews/tareas.jpg",
+        titulo: "Consola de Tareas",
+        descripcion: "Gestor de tareas (To-Do App) con almacenamiento persistente, filtros y edición rápida.",
+        puntos: ["LocalStorage", "CRUD en DOM", "UI Limpia"],
+        demo: "Proyectos/Consola de tareas/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#23",
+        categoria: "proyectos",
+        imagen: "img/previews/traductora.jpg",
+        titulo: "Consola Traductor",
+        descripcion: "Traductor multilingüe con detección de idioma, síntesis de voz y copiado rápido.",
+        puntos: ["API de Traducción", "Web Speech API", "Clipboard API"],
+        demo: "Proyectos/ConsolaTraductor/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#24",
+        categoria: "proyectos",
+        imagen: "img/previews/battery.jpg",
+        titulo: "Detector Battery",
+        descripcion: "Monitor visual del nivel de batería y estado de carga del dispositivo en tiempo real.",
+        puntos: ["Battery Status API", "Animaciones CSS", "JavaScript"],
+        demo: "Proyectos/Detector Battery/index.html",
+        codigo: "https://github.com"
+      },
+      // --- PROYECTOS: BLOQUE B (#25 al #30) ---
+      {
+        numero: "#25",
+        categoria: "proyectos",
+        imagen: "img/previews/encriptor.jpg",
+        titulo: "Encryptor Consola",
+        descripcion: "Herramienta para cifrar y descifrar mensajes secretos con interfaz estilo consola.",
+        puntos: ["Manipulación de Strings", "Regex", "Clipboard API"],
+        demo: "Proyectos/Encryptor Consola/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#26",
+        categoria: "proyectos",
+        imagen: "img/previews/geometric.jpg",
+        titulo: "Geometric Art",
+        descripcion: "Generador automático de patrones geométricos y paletas de color aleatorias en cuadrícula.",
+        puntos: ["CSS Grid", "Generación Aleatoria", "Diseño Generativo"],
+        demo: "Proyectos/Geometric Art/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#27",
+        categoria: "proyectos",
+        imagen: "img/previews/pagweb.jpg",
+        titulo: "Glassmorphism UI",
+        descripcion: "Componente y tarjeta interactiva aplicando efecto cristal esmerilado, transparencias y desenfoque.",
+        puntos: ["Backdrop-filter CSS", "Diseño UI Moderno", "Responsive"],
+        demo: "Proyectos/Glassmorphism/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#28",
+        categoria: "proyectos",
+        imagen: "img/previews/degradado.jpg",
+        titulo: "Gradient Generator",
+        descripcion: "Creador visual de degradados lineales y radiales con vista previa en vivo y copia de código CSS.",
+        puntos: ["Inputs Color / Range", "Clipboard API", "CSS Dinámico"],
+        demo: "Proyectos/Gradient Generator/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#29",
+        categoria: "proyectos",
+        imagen: "img/previews/multi.jpg",
+        titulo: "Multi-Step Form",
+        descripcion: "Formulario dividido en pasos con barra de progreso animada y validación de campos.",
+        puntos: ["Validación JS", "Control de Estado", "UX / UI"],
+        demo: "Proyectos/Multi Step From/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#30",
+        categoria: "proyectos",
+        imagen: "img/previews/pagweb.jpg",
+        titulo: "Página Web",
+        descripcion: "Maquetación web responsiva con estructura semántica, navegación fluida y diseño limpio.",
+        puntos: ["HTML5 Semántico", "Flexbox & Grid", "Responsive Design"],
+        demo: "Proyectos/Pag Web/index.html",
+        codigo: "https://github.com"
+      },
+      // --- PROYECTOS: BLOQUE C (#31 al #35) ---
+      {
+        numero: "#31",
+        categoria: "proyectos",
+        imagen: "img/previews/pass.jpg",
+        titulo: "Pass Generator",
+        descripcion: "Generador de contraseñas seguras con longitud ajustable, filtros de caracteres y copiado rápido.",
+        puntos: ["Math.random / Strings", "Clipboard API", "UI Interactiva"],
+        demo: "Proyectos/Pass Generator/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#32",
+        categoria: "proyectos",
+        imagen: "img/previews/pixel.jpg",
+        titulo: "Pixel Art",
+        descripcion: "Lienzo digital interactivo para dibujar pixel art por cuadrícula y personalizar colores.",
+        puntos: ["CSS Grid Dinámico", "Eventos de Mouse", "JavaScript"],
+        demo: "Proyectos/Pixel Art/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#33",
+        categoria: "proyectos",
+        imagen: "img/previews/qr.jpg",
+        titulo: "QR Generator",
+        descripcion: "Generador instantáneo de códigos QR a partir de enlaces o texto con descarga directa.",
+        puntos: ["API / Librería QR", "DOM Dinámico", "JavaScript"],
+        demo: "Proyectos/QR Generator/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#34",
+        categoria: "proyectos",
+        imagen: "img/previews/ratio.jpg",
+        titulo: "Ratio Calculator",
+        descripcion: "Calculadora de proporción de aspecto ideal para diseño gráfico, pre-prensa y pantallas.",
+        puntos: ["Cálculo Matemático", "Inputs Reactivos", "Herramienta Diseño"],
+        demo: "Proyectos/Ratio Calculator/index.html",
+        codigo: "https://github.com"
+      },
+      {
+        numero: "#35",
+        categoria: "proyectos",
+        imagen: "img/previews/recipe.jpg",
+        titulo: "Recipe Guide App",
+        descripcion: "Buscador interactivo de recetas de cocina con ingredientes detallados e instrucciones paso a paso.",
+        puntos: ["Fetch API", "Modales / UI", "JavaScript"],
+        demo: "Proyectos/Recipe Guite App/index.html",
+        codigo: "https://github.com"
+      }
+    ];
+
+
+    const grid = document.getElementById("catalog-grid");
+
+    function renderCatalog(filtro = "todos") {
+      const filtrados = filtro === "todos"
+        ? TODOS_LOS_PROYECTOS
+        : TODOS_LOS_PROYECTOS.filter(p => p.categoria === filtro);
+
+      const baseGitHub = ["https:/", "github.com", "armaelrock", "Portafolio", "tree", "main"].join("/");
+
+      grid.innerHTML = filtrados.map((item, index) => {
+        const rutaCarpeta = encodeURI(item.demo.replace("/index.html", ""));
+        const urlCodigo = baseGitHub + "/" + rutaCarpeta;
+
+        return `
+          <article class="dev-card">
+            <a href="${item.demo}" target="_blank" rel="noopener noreferrer" class="dev-thumb">
+              <img src="${item.imagen}" alt="${item.titulo}" loading="lazy">
+              <span class="dev-num">#${String(index + 1).padStart(2, '0')}</span>
+            </a>
+            <div class="dev-body">
+              <h3>${item.titulo}</h3>
+              <p>${item.descripcion}</p>
+              <ul class="dev-tags">
+                ${item.puntos.map(p => `<li>${p}</li>`).join("")}
+              </ul>
+              <div class="dev-actions">
+                <a href="${item.demo}" target="_blank" rel="noopener noreferrer" class="btn-demo">Demo</a>
+                <a href="${urlCodigo}" target="_blank" rel="noopener noreferrer" class="btn-code">Código</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCatalog(btn.dataset.filter);
+    });
+
+    renderCatalog();
+  </script>
+</body>
+
+</html>
