@@ -6,28 +6,34 @@ const MAX_LANGUAGES = 6;
 // Tus proyectos locales dentro de la carpeta portafolio/
 const PROYECTOS_LOCALES = [
   {
+    numero: "#01",
+    imagen: "img/preview-gamer.jpg",
     titulo: "Proyecto Gamer",
     descripcion:
       "Interfaz temática enfocada en gaming con diseño visual de alto impacto y estructura responsiva.",
-    tecnologia: "HTML5 · CSS3",
-    color: "#e34c26",
-    ruta: "Gamer/index.html",
+    puntos: ["HTML5 Semántico", "CSS Grid & Flexbox", "Diseño UI Responsivo"],
+    demo: "Games/index.html",
+    codigo: "https://github.com/armaelrock/Portafolio/tree/main/Games",
   },
   {
-    titulo: "Consumo de API",
+    numero: "#02",
+    imagen: "img/preview-api.jpg",
+    titulo: "Consumo de API & Mapas",
     descripcion:
-      "Aplicación dinámica que consulta y renderiza datos en tiempo real desde una API externa.",
-    tecnologia: "JavaScript · Fetch API",
-    color: "#f1e05a",
-    ruta: "API/index.html",
+      "Aplicación dinámica que consulta y renderiza datos y mapas interactivos en tiempo real.",
+    puntos: ["JavaScript Moderno", "Integración de API", "Manejo del DOM"],
+    demo: "API/index.html",
+    codigo: "https://github.com/armaelrock/Portafolio/tree/main/API",
   },
   {
+    numero: "#03",
+    imagen: "img/preview-proyectos.jpg",
     titulo: "Multi-Step Form & Pixel Art",
     descripcion:
-      "Formulario interactivo dividido por pasos con validaciones e ilustraciones en CSS puro.",
-    tecnologia: "HTML · CSS · JS",
-    color: "#663399",
-    ruta: "Proyectos/index.html",
+      "Formulario interactivo dividido por pasos con validaciones e ilustraciones creadas con CSS puro.",
+    puntos: ["Validación por Pasos", "CSS Pixel Art", "Eventos y Estados JS"],
+    demo: "Proyectos/index.html",
+    codigo: "https://github.com/armaelrock/Portafolio/tree/main/Proyectos",
   },
 ];
 
@@ -210,19 +216,30 @@ function renderPortfolio({ user = null, repos = [] }) {
 `,
   ).join("");
 
+  
   const localHTML = PROYECTOS_LOCALES.map(
     (item) => `
-    <a class="repo" href="${escapeHTML(item.ruta)}">
-      <h3>${escapeHTML(item.titulo)}</h3>
-      <p>${escapeHTML(item.descripcion)}</p>
-      <footer>
-        <span class="repo-lang"><i style="background: ${item.color}"></i>${escapeHTML(item.tecnologia)}</span>
-        <span>Abrir demo →</span>
-      </footer>
-    </a>
+    <article class="dev-card">
+      <a href="${escapeHTML(item.demo)}" class="dev-thumb">
+        <img src="${escapeHTML(item.imagen)}" alt="Captura de ${escapeHTML(item.titulo)}" loading="lazy">
+        <span class="dev-num">${escapeHTML(item.numero)}</span>
+      </a>
+      <div class="dev-body">
+        <h3>${escapeHTML(item.titulo)}</h3>
+        <p>${escapeHTML(item.descripcion)}</p>
+        <ul class="dev-tags">
+          ${item.puntos.map((p) => `<li>${escapeHTML(p)}</li>`).join("")}
+        </ul>
+        <div class="dev-actions">
+          <a href="${escapeHTML(item.demo)}" class="btn-demo">Demo</a>
+          <a href="${escapeHTML(item.codigo)}" target="_blank" rel="noopener" class="btn-code">Código</a>
+        </div>
+      </div>
+    </article>
   `,
   ).join("");
 
+  
   const reposHTML =
     topRepos.length === 0
       ? ""
