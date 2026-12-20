@@ -1,6 +1,0 @@
-¡Con todo para ese portafolio mañana, bro! Tener un juego clásico funcionando fluido, con física de inercia, sonidos, soporte táctil y compatibilidad nativa con control de Xbox por USB es un proyecto estrella que llama muchísimo la atención cuando lo presentas.
-Para que mañana brille todavía más cuando lo enseñes o lo subas, te dejo unos puntos rápidos que vale la pena presumir o tener a la mano:
-• Soporte multi-entrada: Destaca que funciona con teclado, pantalla táctil y control de Xbox (Gamepad API), algo que no muchos proyectos web incluyen.
-• Texto del menú inicial: Si quieres, puedes actualizar la línea de instrucciones en drawOverlay() para mencionar que también acepta control de Xbox (ej. "Teclado, táctil o control de Xbox"), así quien lo pruebe en tu portafolio sabrá de inmediato que puede conectar un mando.
-• Detalles técnicos: Menciona que está hecho en JavaScript puro (Vanilla JS) con HTML5 Canvas a 60 FPS usando delta time (dt) independiente de la tasa de refresco del monitor.
-Cuando empieces a armar tu portafolio mañana, dime si quieres ayuda para redactar la descripción del proyecto, organizar las secciones de la página o revisar el código antes de subirlo.
