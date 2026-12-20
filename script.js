@@ -77,7 +77,7 @@ const DIBUJOS = [
     titulo: "Ilustración & Diseño para Tatuajes",
     galeria: [
       "img/dibujos/dibujo-digital-1.jpg",
-      "img/dibujos/dibujo-digital-2.jpg", 
+      "img/dibujos/dibujo-digital-2.jpg",
       "img/dibujos/dibujo-1.jpg",
       "img/dibujos/dibujo-2.jpg",
       "img/dibujos/dibujo-3.jpg",
