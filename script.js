@@ -12,7 +12,7 @@ const PROYECTOS_LOCALES = [
     descripcion:
       "Interfaz temática enfocada en gaming con diseño visual de alto impacto y estructura responsiva.",
     puntos: ["HTML5 Semántico", "CSS Grid & Flexbox", "Diseño UI Responsivo"],
-    demo: "Games/index.html",
+    demo: "Games/Verdad O Reto/index.html",
     codigo: "https://github.com/armaelrock/Portafolio/tree/main/Games",
   },
   {
@@ -22,7 +22,7 @@ const PROYECTOS_LOCALES = [
     descripcion:
       "Aplicación dinámica que consulta y renderiza datos y mapas interactivos en tiempo real.",
     puntos: ["JavaScript Moderno", "Integración de API", "Manejo del DOM"],
-    demo: "API/index.html",
+    demo: "API/App Clima/index.html",
     codigo: "https://github.com/armaelrock/Portafolio/tree/main/API",
   },
   {
@@ -32,7 +32,7 @@ const PROYECTOS_LOCALES = [
     descripcion:
       "Formulario interactivo dividido por pasos con validaciones e ilustraciones creadas con CSS puro.",
     puntos: ["Validación por Pasos", "CSS Pixel Art", "Eventos y Estados JS"],
-    demo: "Proyectos/index.html",
+    demo: "Proyectos/Pixel Art/index.html",
     codigo: "https://github.com/armaelrock/Portafolio/tree/main/Proyectos",
   },
 ];
