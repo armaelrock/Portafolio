@@ -240,25 +240,23 @@ const padState = {
   shoot: false,
   prevStart: false,
   prevA: false,
+  ignoreA: false,
 };
 
 function pollGamepad() {
-  // Reiniciamos el estado del control en cada frame
   padState.left = false;
   padState.right = false;
   padState.thrust = false;
   padState.shoot = false;
 
   const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
-  // Tomamos el primer control conectado
   const gp = Array.from(gamepads).find((g) => g && g.connected);
   if (!gp) return;
 
-  const DEADZONE = 0.25; // Evita giros fantasma por desgaste del stick
+  const DEADZONE = 0.25;
   const stickX = gp.axes[0] || 0;
   const stickY = gp.axes[1] || 0;
 
-  // Botones estándar de Xbox (Standard Mapping)
   const btnA = gp.buttons[0]?.pressed;
   const btnB = gp.buttons[1]?.pressed;
   const btnX = gp.buttons[2]?.pressed;
@@ -268,13 +266,10 @@ function pollGamepad() {
   const dpadLeft = gp.buttons[14]?.pressed;
   const dpadRight = gp.buttons[15]?.pressed;
 
-  // Movimiento y disparos
-  padState.left = stickX < -DEADZONE || dpadLeft;
-  padState.right = stickX > DEADZONE || dpadRight;
-  padState.thrust = btnRT || btnA || dpadUp || stickY < -DEADZONE;
-  padState.shoot = btnX || btnB;
+  // En cuanto sueltas A, ya vuelve a funcionar normal
+  if (!btnA) padState.ignoreA = false;
 
-  // Iniciar juego o pausar (solo al presionar, no al mantener)
+  // Iniciar juego o pausar
   if (btnStart && !padState.prevStart) {
     if (state === STATES.MENU || state === STATES.GAME_OVER) {
       handleAction();
@@ -288,7 +283,15 @@ function pollGamepad() {
     (state === STATES.MENU || state === STATES.GAME_OVER)
   ) {
     handleAction();
+    padState.ignoreA = true; // Bloquea A hasta que levantes el dedo
   }
+
+  // Movimiento y disparos (A queda bloqueado mientras sigas apretándolo tras iniciar)
+  const validA = btnA && !padState.ignoreA;
+  padState.left = stickX < -DEADZONE || dpadLeft;
+  padState.right = stickX > DEADZONE || dpadRight;
+  padState.thrust = btnRT || validA || dpadUp || stickY < -DEADZONE;
+  padState.shoot = btnX || btnB;
 
   padState.prevStart = Boolean(btnStart);
   padState.prevA = Boolean(btnA);
@@ -366,7 +369,7 @@ function shoot() {
   });
 }
 
-  // ACTUALIZAR BALAS (Con límite estricto de pantalla)
+// ACTUALIZAR BALAS (Con límite estricto de pantalla)
 function updateEntities(dt) {
   for (const bullet of bullets) {
     bullet.x += bullet.vx * dt;
@@ -670,7 +673,7 @@ function draw() {
 function loop(time) {
   const dt = Math.min((time - lastTime) / 1000, 0.05);
   lastTime = time;
-  pollGamepad(); 
+  pollGamepad();
   update(dt);
   draw();
   requestAnimationFrame(loop);
