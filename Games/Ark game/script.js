@@ -7,9 +7,8 @@ const gameOverTitle = document.getElementById("game-over-title");
 const restartBtn = document.getElementById("restart-btn");
 const gameOverMsg = document.getElementById("game-over-msg");
 
-// ==========================================
-// SISTEMA DE AUDIO ULTRA REPETITIVO Y SIN DESFASE (Corregido)
-// ==========================================
+// SISTEMA DE AUDIO
+
 // Creamos un único contexto de audio global. No se vuelve a instanciar.
 let audioCtx = null;
 
@@ -48,13 +47,13 @@ function playSound(frequency, type, duration) {
   }
 }
 
-// Game Settings & State
+// Configuración y estado del juego
 let score = 0;
 let lives = 3;
 let gameStatus = "PLAYING";
 let animationFrameId;
 
-// Paddle Properties
+// Propiedades de pádel
 const paddleHeight = 12;
 const paddleWidth = 75;
 let paddleX = (canvas.width - paddleWidth) / 2;
@@ -67,7 +66,7 @@ let balls = [];
 const ballRadius = 4;
 let isBallStuck = true;
 
-// Brick Layout Grid
+// Cuadrícula de disposición tipo ladrillo
 const brickRowCount = 5;
 const brickColumnCount = 7;
 const brickWidth = 55;
@@ -81,10 +80,10 @@ let powerUps = [];
 const powerUpSpeed = 2;
 const powerUpSize = 10;
 
-// Paleta de colores estilo tu juego XO
+// Paleta de colores estilo tu juego XO del otro jajaja
 const rowColors = ["#ff0055", "#00f0ff", "#fcee0a", "#00ff66", "#ff9933"];
 
-// Generate Brick Matrix
+// Generar matriz de ladrillos
 let bricks = [];
 function initBricks() {
   for (let c = 0; c < brickColumnCount; c++) {
@@ -96,7 +95,7 @@ function initBricks() {
 }
 initBricks();
 
-// Event Listeners
+// Escuchadores de eventos
 document.addEventListener("keydown", keyDownHandler, false);
 document.addEventListener("keyup", keyUpHandler, false);
 canvas.addEventListener("click", launchBall, false);
@@ -126,6 +125,54 @@ function keyUpHandler(e) {
   }
 }
 
+let gamepadActionPressed = false;
+let keyboardActive = false;
+
+document.addEventListener("keydown", () => {
+  keyboardActive = true;
+});
+document.addEventListener("keyup", () => {
+  keyboardActive = false;
+});
+
+function pollGamepad() {
+  const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
+  const gp = gamepads[0];
+
+  if (gp) {
+    // Stick izquierdo (eje 0) o cruceta D-Pad (botones 14 y 15)
+    const stickX = gp.axes[0] || 0;
+    const dpadLeft = gp.buttons[14]?.pressed;
+    const dpadRight = gp.buttons[15]?.pressed;
+
+    if (stickX < -0.25 || dpadLeft) {
+      leftPressed = true;
+      rightPressed = false;
+    } else if (stickX > 0.25 || dpadRight) {
+      rightPressed = true;
+      leftPressed = false;
+    } else if (!keyboardActive) {
+      leftPressed = false;
+      rightPressed = false;
+    }
+
+    // Botón A / X (botón 0) o Start (botón 9) para lanzar pelota o reiniciar
+    const actionBtn = gp.buttons[0]?.pressed || gp.buttons[9]?.pressed;
+    if (actionBtn && !gamepadActionPressed) {
+      if (gameStatus === "PLAYING" && isBallStuck) {
+        launchBall();
+      } else if (gameStatus !== "PLAYING") {
+        resetGame();
+      }
+    }
+    gamepadActionPressed = actionBtn;
+  }
+
+  requestAnimationFrame(pollGamepad);
+}
+
+pollGamepad();
+
 function launchBall() {
   if (gameStatus === "PLAYING" && isBallStuck && balls.length > 0) {
     isBallStuck = false;
@@ -151,7 +198,6 @@ function duplicateBalls() {
   playSound(587.33, "triangle", 0.15); // Recompensa más limpia
 }
 
-// Physics & Collision Detection
 // Detección de colisiones e impactos para todas las bolas
 function collisionDetection() {
   let allCleared = true;
